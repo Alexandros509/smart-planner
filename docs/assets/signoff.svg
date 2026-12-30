@@ -1,4 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="116" viewBox="0 0 1160 116" role="img" aria-label="차부탁해 · 팀 차차 · 문서 처음으로"><title>차부탁해 · 팀 차차 · 문서 처음으로</title>
-<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif} .mono{font-family:Consolas,monospace} </style>
-<path d="M0 30C187-16 278 65 496 30S779-4 899 26s194 32 261 3v87H0Z" fill="#d49a5d"/><path d="M0 40C206-3 355 75 517 37S762 14 900 36s179 26 260 2v78H0Z" fill="#0e4e50"/><path d="M0 79Q166 14 348 72T679 67T926 74T1160 61" fill="none" stroke="#64b7aa" stroke-width="2" stroke-dasharray="4 10"/><rect x="366" y="43" width="428" height="71" rx="24" fill="#0e4e50"/><text x="580" y="78" font-size="23" font-weight="700" text-anchor="middle" fill="#fff8eb">차부탁해　·　TEAM CHACHA　 ↑</text><path d="M173 56l-15-19 7-2 23 16 22-6q13-3 14 2t-10 8l-23 5-14 23-7-1 6-18-17 2-8 6-4-1 4-13z" fill="#ffdc96"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="124" viewBox="0 0 1160 124" role="img" aria-label="차부탁해 · 팀 차차 · 문서 처음으로">
+<title>차부탁해 · 팀 차차 · 문서 처음으로</title>
+<style>
+text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}
+.plane{transform:translate(195px,30px) rotate(-6deg)}
+@media(prefers-reduced-motion:no-preference){
+  .w-back{animation:waveBack 10s linear infinite}
+  .w-front{animation:waveFront 7s linear infinite}
+  .trail{animation:dashFlow 1.6s linear infinite}
+  .plane{animation:flyAcross 11s linear infinite}
+  @keyframes waveBack{from{transform:translateX(0)}to{transform:translateX(-580px)}}
+  @keyframes waveFront{from{transform:translateX(-580px)}to{transform:translateX(0)}}
+  @keyframes dashFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
+  @keyframes flyAcross{
+    0%{transform:translate(-50px,46px) rotate(-10deg);opacity:0}
+    6%{opacity:1}
+    26%{transform:translate(290px,22px) rotate(-2deg)}
+    52%{transform:translate(580px,34px) rotate(6deg)}
+    76%{transform:translate(870px,44px) rotate(-3deg)}
+    94%{opacity:1}
+    100%{transform:translate(1210px,24px) rotate(-7deg);opacity:0}
+  }
+}
+</style>
+<defs>
+  <clipPath id="sf"><rect x="0" y="0" width="1160" height="124" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#sf)">
+  <path class="w-back" d="M0 48 Q145 20 290 48 T580 48 T870 48 T1160 48 T1450 48 T1740 48 T2030 48 T2320 48 V124 H0 Z" fill="#d49a5d"/>
+  <path class="w-front" d="M0 60 Q145 84 290 60 T580 60 T870 60 T1160 60 T1450 60 T1740 60 T2030 60 T2320 60 V124 H0 Z" fill="#0e4e50"/>
+  <path class="trail" d="M-20 44 Q290 12 580 34 T1180 26" fill="none" stroke="#64b7aa" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round"/>
+  <g class="plane">
+    <path d="M-18 -2 L4 -2 L-4 -14 L1 -14 L11 -2 L21 -2 Q26 -2 26 0 Q26 2 21 2 L11 2 L1 14 L-4 14 L4 2 L-18 2 L-23 7 L-26 7 L-23 0 L-26 -7 L-23 -7 Z" fill="#ffdc96" stroke="#0e4e50" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+  <rect x="372" y="58" width="416" height="54" rx="22" fill="#0e4e50" fill-opacity="0.92"/>
+  <text x="580" y="92" font-size="22" font-weight="700" text-anchor="middle" fill="#fff8eb">차부탁해　·　TEAM CHACHA　 ↑</text>
+</g>
 </svg>
