@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="114" viewBox="0 0 1120 114" role="img" aria-label="Merged PRs 14 전체 브랜치 기준 · 주요 기능 테스트 403 driver 361 · message 42 · 기여 계정 5개 GitHub 집계 · 주요 언어 Python 100% · 코드 바이트 기준">
+<title>PRS_project 저장소 활동 현황</title>
+<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}</style>
+<rect x="1" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5" />
+<text x="134.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">Merged PRs</text>
+<text x="134.0" y="68" font-size="30" font-weight="800" fill="#0f6e66" text-anchor="middle">14</text>
+<text x="134.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">전체 브랜치 기준</text>
+<rect x="285" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5" />
+<text x="418.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">주요 기능 테스트</text>
+<text x="418.0" y="68" font-size="30" font-weight="800" fill="#16a34a" text-anchor="middle">403</text>
+<text x="418.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">driver 361 · message 42</text>
+<rect x="569" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5" />
+<text x="702.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">기여 계정</text>
+<text x="702.0" y="68" font-size="30" font-weight="800" fill="#2563eb" text-anchor="middle">5개</text>
+<text x="702.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">GitHub 집계</text>
+<rect x="853" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5" />
+<text x="986.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">주요 언어</text>
+<text x="986.0" y="68" font-size="30" font-weight="800" fill="#3776ab" text-anchor="middle">Python</text>
+<text x="986.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">100% · 코드 바이트 기준</text>
+</svg>
