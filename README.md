@@ -233,10 +233,13 @@ uv run --locked pytest -q tests/features/message/application
 
 ### 팀원별 담당 업무
 
-<table><tbody>
-<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt=""><br><sub>yeji-jang</sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt=""><br><sub>Sangdon05</sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt=""><br><sub>axfehlerlee</sub></a><br><sub>메시지 오케스트레이션<br>(고객·관리자·기사 알림)</sub></td></tr>
-<tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt=""><br><sub>Alexandros509</sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt=""><br><sub>kimtaeyang88</sub></a><br><sub>영수증</sub></td></tr>
-</tbody></table>
+<p align="center">
+<a href="https://github.com/yeji-jang"><picture><source media="(min-width: 1270px)" srcset="docs/assets/team/yeji-jang-270.svg"><source media="(min-width: 900px), (min-width: 640px) and (max-width: 767px)" srcset="docs/assets/team/yeji-jang-260.svg"><img src="docs/assets/team/yeji-jang-mobile.svg" alt="yeji-jang · 기사 배정 · Agent 3"></picture></a>
+<a href="https://github.com/Sangdon05"><picture><source media="(min-width: 1270px)" srcset="docs/assets/team/Sangdon05-270.svg"><source media="(min-width: 900px), (min-width: 640px) and (max-width: 767px)" srcset="docs/assets/team/Sangdon05-260.svg"><img src="docs/assets/team/Sangdon05-mobile.svg" alt="Sangdon05 · 가능 기사 선별 · Agent 2"></picture></a>
+<a href="https://github.com/axfehlerlee"><picture><source media="(min-width: 1270px)" srcset="docs/assets/team/axfehlerlee-270.svg"><source media="(min-width: 900px), (min-width: 640px) and (max-width: 767px)" srcset="docs/assets/team/axfehlerlee-260.svg"><img src="docs/assets/team/axfehlerlee-mobile.svg" alt="axfehlerlee · 메시지 오케스트레이션 · 고객·관리자·기사 알림"></picture></a>
+<a href="https://github.com/Alexandros509"><picture><source media="(min-width: 1270px)" srcset="docs/assets/team/Alexandros509-406.svg"><source media="(min-width: 900px), (min-width: 640px) and (max-width: 767px)" srcset="docs/assets/team/Alexandros509-260.svg"><img src="docs/assets/team/Alexandros509-mobile.svg" alt="Alexandros509 · 인원 예측 · 차량 기록 · Agent 1"></picture></a>
+<a href="https://github.com/kimtaeyang88"><picture><source media="(min-width: 1270px)" srcset="docs/assets/team/kimtaeyang88-406.svg"><source media="(min-width: 900px), (min-width: 640px) and (max-width: 767px)" srcset="docs/assets/team/kimtaeyang88-528.svg"><img src="docs/assets/team/kimtaeyang88-mobile.svg" alt="kimtaeyang88 · 영수증"></picture></a>
+</p>
 
 | 영역 | 주요 산출물 |
 | --- | --- |
