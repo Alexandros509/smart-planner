@@ -25,6 +25,33 @@
 
 <br><br>
 
+<code>예약</code>&nbsp;&nbsp;<code>배정</code>&nbsp;&nbsp;<code>차량 기록</code>&nbsp;&nbsp;<code>귀국편</code>&nbsp;&nbsp;<code>출고</code>&nbsp;&nbsp;<code>환급</code>
+
+<br><br>
+
+<table>
+<thead>
+<tr>
+<th width="180" align="center">개발 단계</th>
+<th width="180" align="center">화면 기획</th>
+<th width="180" align="center">업무 분담</th>
+<th width="180" align="center">백엔드</th>
+<th width="180" align="center">자동 검사</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">개발 중</td>
+<td align="center">세 역할</td>
+<td align="center">다섯 영역</td>
+<td align="center">Python 3.13</td>
+<td align="center"><a href="https://github.com/kimtaeyang88/PRS_project/actions">CI 기록</a></td>
+</tr>
+</tbody>
+</table>
+
+<br>
+
 <a href="#scope"><img src="docs/assets/go-flow.svg" width="150" alt="서비스 흐름"></a>&nbsp;&nbsp;<a href="#status"><img src="docs/assets/go-status.svg" width="150" alt="개발 현황"></a>&nbsp;&nbsp;<a href="#start"><img src="docs/assets/go-start.svg" width="150" alt="빠른 실행"></a>
 
 </div>
