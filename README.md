@@ -4,13 +4,13 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-title-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-title-light.svg"><img src="docs/assets/hero-title-light.svg" width="460" alt="차부탁해 · 인천공항 주차대행 예약 시스템"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg"><img src="docs/assets/slogan-light.svg" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에."></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg?v=7"><source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg?v=7"><img src="docs/assets/slogan-light.svg?v=7" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에."></picture></p>
 
 출국할 때 맡긴 차를 귀국 일정에 맞춰 돌려주는 인천공항 주차대행 서비스입니다. 고객·기사·관리자가 같은 예약에서 차량 상태와 인도 시각을 확인하고, 비대면 출고 시 주차비 환급까지 처리하도록 설계합니다.
 
 <p align="center"><img src="https://img.shields.io/badge/%EA%B3%A0%EA%B0%9D-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-136A62?style=flat-square&labelColor=243848" alt="고객 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B8%B0%EC%82%AC-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-2D578C?style=flat-square&labelColor=243848" alt="기사 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B4%80%EB%A6%AC%EC%9E%90-PC_%2B_%EB%AA%A8%EB%B0%94%EC%9D%BC-8B502A?style=flat-square&labelColor=243848" alt="관리자 PC + 모바일"> <a href="https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/kimtaeyang88/PRS_project/backend-ci.yaml?branch=main&style=flat-square&label=Backend%20CI&logo=githubactions&logoColor=white&labelColor=243848" alt="Backend CI"></a></p>
 
-<p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="104" alt="서비스 흐름"></a><a href="#status"><img src="docs/assets/go-status.svg" width="104" alt="개발 현황"></a><a href="#start"><img src="docs/assets/go-start.svg" width="104" alt="빠른 실행"></a></p>
+<p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="96" alt="서비스 흐름"></a><a href="#status"><img src="docs/assets/go-status.svg" width="96" alt="개발 현황"></a><a href="#start"><img src="docs/assets/go-start.svg" width="96" alt="빠른 실행"></a></p>
 
 <details>
 <summary><b>📑 목차 한눈에 보기</b></summary>
@@ -28,7 +28,7 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg"><img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급"></picture></p>
 
 > [!IMPORTANT]
-> 현재 `main` 브랜치에서 **기사 배정 규칙(agent 1~3)**과 **예약 안내문 생성**을 테스트할 수 있습니다.
+> 현재 `main` 브랜치에서 **기사 배정 규칙**(Agent 1~3)과 **예약 안내문 생성**을 테스트할 수 있습니다.
 > 역할별 웹 화면은 가상 예약 시안이며, 실제 발송·자동 배정 확정·운영 배포는 연결 전입니다.
 
 <p align="center"><img src="docs/assets/service-preview-3roles.svg" width="100%" alt="지연된 귀국편 한 건에 대한 고객의 주차비 청구, 기사의 위치 기록, 관리자의 환급 검토"></p>
@@ -54,7 +54,7 @@
 
 ## 실행 결과 미리보기
 
-<p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
+<p align="center"><img src="docs/assets/demo-cli.svg?v=7" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
 
 기준 커밋 7467bd2 · 기사 361건과 메시지 응용 19건을 합쳐 380건 통과. 기사 테스트 중 공유 목데이터가 필요한 6건은 건너뛰고 예상 실패 10건은 별도로 집계했습니다. 공유 목데이터를 넣으면 기사 367건이 통과합니다.
 
@@ -66,13 +66,13 @@
 <tbody>
 <tr>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-customer.svg" width="100%" alt="고객 · 모바일 웹 예시"><br><br>
+<img src="docs/assets/showcase-customer.svg?v=7" width="100%" alt="고객 · 모바일 웹 예시"><br><br>
 <b>고객 · 모바일 웹</b> &nbsp;<sub>기획 시안</sub><br>
 • 일정·귀국편 등록 및 예약 변경, 인수 사진 확인<br>
 • 비대면 출고 시 주차 위치 확인 후 영수증·환급 계좌 제출
 </td>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-admin.svg" width="100%" alt="관리자 · 모바일과 PC 예시"><br><br>
+<img src="docs/assets/showcase-admin.svg?v=7" width="100%" alt="관리자 · 모바일과 PC 예시"><br><br>
 <b>관리자 · 모바일·PC</b> &nbsp;<sub>기획 시안</sub><br>
 • 예약·입출고 목록에서 담당 기사 지정 및 재배정<br>
 • 귀국편 지연 시 시각 조정, 환급 검토 후 정산 내보내기
@@ -80,13 +80,13 @@
 </tr>
 <tr>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-driver.svg" width="100%" alt="기사 · 모바일 웹 예시"><br><br>
+<img src="docs/assets/showcase-driver.svg?v=7" width="100%" alt="기사 · 모바일 웹 예시"><br><br>
 <b>기사 · 모바일 웹</b> &nbsp;<sub>기획 시안</sub><br>
 • 배정 차량 확인 및 인수 당시 차량 상태 기록<br>
 • 출고 시 주차 위치·영수증 등록 및 완료 처리
 </td>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-engine.svg" width="100%" alt="기사 배정과 확정 안내 예시"><br><br>
+<img src="docs/assets/showcase-engine.svg?v=7" width="100%" alt="기사 배정과 확정 안내 예시"><br><br>
 <b>기사 배정 · 확정 안내</b> &nbsp;<sub>main 구현 · 판정 예시</sub><br>
 • T1 09:00 인도 → 09:13 셔틀 → 도보 10분 → T2 09:40 입고 가능<br>
 • 예약 저장·결제 확인 시 <code>CHA-02</code> 확정 안내문 생성
@@ -103,7 +103,7 @@
 
 <sub>2026-12-30 `main` (PR #14) 기준 · 구현 표시는 적힌 범위에 한정</sub>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/roadmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/roadmap-light.svg"><img src="docs/assets/roadmap-light.svg" width="100%" alt="Phase 1 핵심 도메인 완료, Phase 2 통합·기록 진행 중, Phase 3 웹·외부 연동 예정"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/roadmap-dark.svg?v=7"><source media="(prefers-color-scheme: light)" srcset="docs/assets/roadmap-light.svg?v=7"><img src="docs/assets/roadmap-light.svg?v=7" width="100%" alt="Phase 1 핵심 도메인 완료, Phase 2 통합·기록 진행 중, Phase 3 웹·외부 연동 예정"></picture></p>
 
 <details>
 <summary>7개 영역별 세부 진행표 보기</summary>
@@ -149,7 +149,7 @@
 | **LangGraph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
 | **uv · Ruff · pytest** | `uv.lock` 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
 | **FastAPI · PostgreSQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
-| **langchain-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측([pyproject.toml](backend/pyproject.toml)) | 📦 선언 |
+| **langchain-<wbr>openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](backend/pyproject.toml) | 📦 선언 |
 | **웹 FSD · 운항 API · 알림톡** | 화면·규칙 분리 설계, 귀국편 변동 감지 및 고객 안내 발송 | 📋 기획 |
 
 ```mermaid
@@ -209,7 +209,7 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 저장소 현황과 팀 차차
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 380건 통과 · 기여 계정 5개 · Python 100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg?v=7"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg?v=7"><img src="docs/assets/repo-stats-light.svg?v=7" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 380건 통과 · 기여 계정 5개 · Python 100%"></picture></p>
 
 ### 팀원별 담당 업무
 
