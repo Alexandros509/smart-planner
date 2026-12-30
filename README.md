@@ -33,6 +33,28 @@
 
 <p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="150" alt="서비스 흐름"></a>&nbsp;&nbsp;<a href="#status"><img src="docs/assets/go-status.svg" width="150" alt="개발 현황"></a>&nbsp;&nbsp;<a href="#start"><img src="docs/assets/go-start.svg" width="150" alt="빠른 실행"></a></p>
 
+<details>
+<summary><b>📑 목차 한눈에 보기</b></summary>
+
+<table>
+<tbody>
+<tr>
+<td width="225"><a href="#scope">01 · 서비스 흐름</a></td>
+<td width="225"><a href="#demo">02 · 실시간 실행 데모</a></td>
+<td width="225"><a href="#show">03 · 역할별 화면 (2×2)</a></td>
+<td width="225"><a href="#status">04 · 로드맵 · 현황</a></td>
+</tr>
+<tr>
+<td width="225"><a href="#design">05 · 핵심 설계 결정</a></td>
+<td width="225"><a href="#architecture">06 · 구조 · 기술 선정 이유</a></td>
+<td width="225"><a href="#start">07 · 빠른 실행 · 검증</a></td>
+<td width="225"><a href="#team">08 · 활동 현황 · 팀 · 문서</a></td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
 출국할 때 맡긴 차를 귀국 일정에 맞춰 돌려주는 서비스입니다. 고객·기사·관리자가 같은 예약을 보며 차량 상태, 인도 시각, 비대면 주차비 환급까지 한 흐름으로 처리합니다.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg"><img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급"></picture></p>
@@ -47,7 +69,7 @@
 
 <a id="scope"></a>
 
-## 서비스 흐름과 개발 현황
+## 서비스 흐름과 개선 방향
 
 귀국편이 지연되면 대면 가능 여부를 먼저 확인합니다. 비대면으로 전환하면 단기주차장 위치를 안내하고 고객이 선결제한 요금을 환급합니다.
 
@@ -60,28 +82,18 @@
 
 **운영 원칙** — 입고·출고 담당자 분리 · 고객 차량 1인 탑승 · 최종 배정 관리자 확정 · 사진·계좌 권한 분리
 
-<a id="status"></a>
+<a id="demo"></a>
 
-### 영역별 진행 상황
+## 실행 미리보기 · 배정 규칙 & 자동 검증
 
-<sub>2026-12-30 `main` 기준 · 구현 표시는 적힌 범위에 한정</sub>
-
-| 영역 | 상태 | 현재 범위와 남은 일 |
-| --- | :---: | --- |
-| **기사 배정** | ✅ main | `agent 1`(인원·근무표), `agent 2`(저장소·선별), `agent 3`(배치·AI 조정) 반영 · 공통 규칙 통합·연결 남음 |
-| **고객 안내** | ✅ main | 확정 문구 생성·감사 기록 구현 · 실제 발송·수신 확인 남음 |
-| **차량 기록** | 🚧 개발 중 | 예약별 사진 목록 조회 구현 중 · 업로드·고객 열람 연결 남음 |
-| **예약** | 📋 기획 | 일정·차량·연락처·귀국편 입력 및 예약 변경 |
-| **귀국편** | 📋 기획 | 운항 API 변동 감지 및 관리자 알림 |
-| **영수증·정산** | 📋 기획 | 고객 청구·기사 지출 구분 및 검토 결과 엑셀 내보내기 |
-| **웹 화면** | 📋 기획 | 고객·기사 모바일 웹, 관리자 모바일·PC 웹 |
+<p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="차부탁해 백엔드 터미널 실행 데모: pytest 367 통과 및 T1 09:00 → T2 09:40 연속 배정 경계 검증"></p>
 
 <a id="show"></a>
 
 ## 역할별 화면과 기능
 
-<div align="center">
 <table>
+<tbody>
 <tr>
 <td width="450" valign="top">
 <img src="docs/assets/showcase-customer.svg" width="100%" alt="고객 · 모바일 웹 예시"><br><br>
@@ -110,8 +122,33 @@
 • 예약 저장·결제 확인 시 <code>CHA-02</code> 확정 안내문 생성
 </td>
 </tr>
+</tbody>
 </table>
-</div>
+
+<p align="right"><sub><a href="#home">↑ 맨 위로</a></sub></p>
+
+<a id="status"></a>
+
+## 개발 로드맵과 진행 현황
+
+<sub>2026-12-30 `main` (PR #14) 기준 · 구현 표시는 적힌 범위에 한정</sub>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/roadmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/roadmap-light.svg"><img src="docs/assets/roadmap-light.svg" width="100%" alt="Phase 1 핵심 도메인 완료, Phase 2 통합·기록 진행 중, Phase 3 웹·외부 연동 예정"></picture></p>
+
+<details>
+<summary>7개 영역별 세부 진행표 보기</summary>
+
+| 영역 | 상태 | 현재 범위와 남은 일 |
+| --- | :---: | --- |
+| **기사 배정** | ✅ main | `agent 1`(인원·근무표), `agent 2`(저장소·선별), `agent 3`(배치·AI 조정) 반영 · 공통 규칙 통합·연결 남음 |
+| **고객 안내** | ✅ main | 확정 문구 생성·감사 기록 구현 · 실제 발송·수신 확인 남음 |
+| **차량 기록** | 🚧 개발 중 | 예약별 사진 목록 조회 구현 중 · 업로드·고객 열람 연결 남음 |
+| **예약** | 📋 기획 | 일정·차량·연락처·귀국편 입력 및 예약 변경 |
+| **귀국편** | 📋 기획 | 운항 API 변동 감지 및 관리자 알림 |
+| **영수증·정산** | 📋 기획 | 고객 청구·기사 지출 구분 및 검토 결과 엑셀 내보내기 |
+| **웹 화면** | 📋 기획 | 고객·기사 모바일 웹, 관리자 모바일·PC 웹 |
+
+</details>
 
 <a id="design"></a>
 
@@ -134,12 +171,14 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/toolkit-light.svg"><img src="docs/assets/toolkit-light.svg" width="100%" alt="Python · Pydantic · LangGraph · uv · Ruff · pytest · GitHub Actions"></picture></p>
 
-| 구분 | 기술 | 적용 범위 |
-| --- | --- | --- |
-| **구현·검증** | Python 3.13 · Pydantic · LangGraph · uv · Ruff · pytest | 업무 규칙·입력 검증, 에이전트 그래프(`agent 2·3`), 자동 검사 |
-| **선언 의존성** | FastAPI · langchain-openai · SQLAlchemy · PostgreSQL · Langfuse | [pyproject.toml](backend/pyproject.toml) 선언 · 운영 API·DB·외부 모델 연동 예정 |
-| **설계·후보** | 웹 FSD · 백엔드 DDD · React 후보 | 화면·규칙 분리 · 프런트엔드 스택 미확정 |
-| **외부 연동** | 공항 운항 정보 API · 카카오 알림톡 | 귀국편 변동 감지 및 고객 안내 발송 예정 |
+| 기술 | 도입 이유 (Why?) | 상태 |
+| --- | --- | :---: |
+| **Python 3.13 · Pydantic** | 시간대(KST)·근무표·예약 경계 검증을 도메인 모델 수준에서 강제 | ✅ main |
+| **LangGraph** | 규칙 추천 → AI 미세조정 → 관리자 승인(HITL) 중단·재개 흐름을 상태 그래프로 분리 | ✅ main |
+| **uv · Ruff · pytest** | `uv.lock` 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
+| **FastAPI · PostgreSQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
+| **langchain-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측([pyproject.toml](backend/pyproject.toml)) | 📦 선언 |
+| **웹 FSD · 운항 API · 알림톡** | 화면·규칙 분리 설계, 귀국편 변동 감지 및 고객 안내 발송 | 📋 기획 |
 
 ```mermaid
 flowchart TD
@@ -164,6 +203,8 @@ backend/
 기능 간 오케스트레이션용 `workflows/`는 설계 문서 제안이며, 실제 패키지 구성은 통합 시 확정합니다.
 
 </details>
+
+<p align="right"><sub><a href="#home">↑ 맨 위로</a></sub></p>
 
 <a id="start"></a>
 
@@ -194,9 +235,21 @@ uv run --locked pytest -q tests/features/message/application
 
 <a id="team"></a>
 
-## 팀과 저장소
+## 저장소 현황과 팀 차차
 
-[![백엔드 CI](https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml/badge.svg)](https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml) &nbsp;·&nbsp; [최근 커밋](https://github.com/kimtaeyang88/PRS_project/commits/main/) &nbsp;·&nbsp; [기여자](https://github.com/kimtaeyang88/PRS_project/graphs/contributors) &nbsp;·&nbsp; [진행 중인 PR](https://github.com/kimtaeyang88/PRS_project/pulls)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 386건 이상 · 기여자 5명 · Python 100%"></picture></p>
+
+<table>
+<tbody>
+<tr>
+<td width="180" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt="yeji-jang"><br><b>@yeji-jang</b></a><br><sub>기사 배정 · Agent 3</sub></td>
+<td width="180" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt="Sangdon05"><br><b>@Sangdon05</b></a><br><sub>가능 기사 선별 · Agent 2</sub></td>
+<td width="180" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt="axfehlerlee"><br><b>@axfehlerlee</b></a><br><sub>확정 안내 · 메시지</sub></td>
+<td width="180" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt="Alexandros509"><br><b>@Alexandros509</b></a><br><sub>인원 예측(A1) · 차량 기록</sub></td>
+<td width="180" align="center"><a href="https://github.com/Brygmo"><img src="https://github.com/Brygmo.png?size=96" width="52" alt="Brygmo"><br><b>@Brygmo</b></a><br><sub>백엔드 CI · 환경 구성</sub></td>
+</tr>
+</tbody>
+</table>
 
 | 영역 | 주요 산출물 |
 | --- | --- |
@@ -206,7 +259,7 @@ uv run --locked pytest -q tests/features/message/application
 | **영수증·정산** | 지출 증빙, 환급 신청, 검토·정산 결과 |
 | **메시지** | 확정 안내 문구 및 생성·발송·수신 상태 구분 |
 
-최신 `main`에서 `feature/*` 브랜치로 분기해 한 가지 변경을 PR 하나에 담고, 리뷰 승인 후 작성자가 병합합니다.
+최신 `main`에서 `feature/*` 브랜치로 분기해 한 가지 변경을 PR 하나에 담고, 리뷰 승인 후 작성자가 병합합니다. · [최근 커밋](https://github.com/kimtaeyang88/PRS_project/commits/main/) · [기여자](https://github.com/kimtaeyang88/PRS_project/graphs/contributors) · [진행 중인 PR](https://github.com/kimtaeyang88/PRS_project/pulls)
 
 <a id="faq"></a>
 
@@ -260,8 +313,8 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 문서 지도와 출처
 
-<div align="center">
 <table>
+<tbody>
 <tr>
 <td width="300" align="center"><a href="docs/references/architecture.md"><b>01 · 아키텍처 구조</b></a><br><sub>계층 분리와 의존성 방향</sub></td>
 <td width="300" align="center"><a href="backend/features/driver/agent_1/domain/headcount.py"><b>02 · 필요 인원 예측</b></a><br><sub>전날 인원 산출과 근무표 검산</sub></td>
@@ -277,8 +330,8 @@ uv run --locked pytest -q tests/features/message/application
 <td width="300" align="center"><a href="docs/references/github_commit_rules.md"><b>08 · 커밋 컨벤션</b></a><br><sub>브랜치와 커밋 작성 규칙</sub></td>
 <td width="300" align="center"><a href=".github/pull_request_template.md"><b>09 · PR 작성 양식</b></a><br><sub>리뷰 체크리스트와 영향 범위</sub></td>
 </tr>
+</tbody>
 </table>
-</div>
 
 - 서비스 범위: 팀 「주차장 예약 시스템 기획서」 및 「개발 킥오프」 기반
 - 셔틀 시간표: [공항 03번](https://www.airport.kr/ap_ko/990/subview.do) · [공항 04번](https://www.airport.kr/ap_ko/6601/subview.do) 정류장별 출발표 참고 *(운영 전 최신 시각 확인 필요)*

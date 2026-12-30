@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="264" viewBox="0 0 1080 264" role="img" aria-label="차부탁해 백엔드 터미널 실행 데모: pytest 367 통과 및 T1 09:00 → T2 09:40 연속 배정 판정">
+<title>차부탁해 백엔드 터미널 실행 데모</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.ko{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}
+@media(prefers-reduced-motion:no-preference){
+  .cur{animation:blink 1s steps(1) infinite}
+  .l1{animation:s1 9.5s infinite}
+  .l2{animation:s2 9.5s infinite}
+  .l3{animation:s3 9.5s infinite}
+  .l4{animation:s4 9.5s infinite}
+  .l5{animation:s5 9.5s infinite}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes s1{0%,7%{opacity:0}11%,94%{opacity:1}100%{opacity:0}}
+  @keyframes s2{0%,22%{opacity:0}26%,94%{opacity:1}100%{opacity:0}}
+  @keyframes s3{0%,40%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}
+  @keyframes s4{0%,56%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
+  @keyframes s5{0%,72%{opacity:0}76%,94%{opacity:1}100%{opacity:0}}
+}
+</style>
+<rect x="1" y="1" width="1078" height="262" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<path d="M2 13 Q2 2 13 2 H1067 Q1078 2 1078 13 V38 H2 Z" fill="#161b22"/>
+<line x1="2" y1="38" x2="1078" y2="38" stroke="#21262d" stroke-width="1"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/>
+<circle cx="42" cy="20" r="6" fill="#ffbd2e"/>
+<circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<text x="540" y="25" text-anchor="middle" fill="#8b949e" font-size="13.5" class="ko">PRS_project/backend — uv run pytest &amp; 연속 배정 경계 검증</text>
+
+<g font-size="15.5">
+  <text x="26" y="70" fill="#58a6ff">$ <tspan fill="#e6edf3">uv run --locked pytest -q tests/features/driver</tspan></text>
+  <text x="26" y="100" class="l1" fill="#3fb950">........................................................ [100%]</text>
+  <text x="26" y="128" class="l2" fill="#79c0ff">✔ 367 passed, 10 xfailed, 522 subtests passed in 4.30s</text>
+  <text x="26" y="164" class="l3 ko" fill="#8b949e">── 연속 배정 1분 경계 실증 (T1 인도 09:00 → T2 대면 입고) ──</text>
+  <text x="26" y="192" class="l4 ko" fill="#f85149">✘ T2 09:39 대면 입고  │  09:13 셔틀(17분) + 도보 10분 = 09:40 도착 → 연결 불가</text>
+  <text x="26" y="220" class="l5 ko" fill="#3fb950">✔ T2 09:40 대면 입고  │  여유 충족 → 배정 후보 통과 + CHA-02 확정 안내 생성</text>
+  <text x="26" y="248" fill="#58a6ff">$ <tspan class="cur" fill="#69d2c4">█</tspan></text>
+</g>
+</svg>

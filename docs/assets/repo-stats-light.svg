@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="114" viewBox="0 0 1120 114" role="img" aria-label="저장소 활동 현황: Merged PR 14건, 자동 검증 테스트 386건 이상, 기여자 5명, Python 100%">
+<title>PRS_project 저장소 활동 현황</title>
+<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}</style>
+<rect x="1" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="134.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">Merged PRs</text>
+<text x="134.0" y="68" font-size="30" font-weight="800" fill="#0f6e66" text-anchor="middle">14</text>
+<text x="134.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">PR #1 ~ #14 반영</text>
+<rect x="285" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="418.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">자동 검증 테스트</text>
+<text x="418.0" y="68" font-size="30" font-weight="800" fill="#16a34a" text-anchor="middle">386+</text>
+<text x="418.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">driver 367 · message 19</text>
+<rect x="569" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="702.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">기여자</text>
+<text x="702.0" y="68" font-size="30" font-weight="800" fill="#2563eb" text-anchor="middle">5명</text>
+<text x="702.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">팀 차차 (PRS_project)</text>
+<rect x="853" y="2" width="266" height="110" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="986.0" y="30" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="middle">주요 언어</text>
+<text x="986.0" y="68" font-size="30" font-weight="800" fill="#3776ab" text-anchor="middle">Python</text>
+<text x="986.0" y="94" font-size="13" font-weight="500" fill="#59636e" text-anchor="middle">100% · Python 3.13</text>
+</svg>
