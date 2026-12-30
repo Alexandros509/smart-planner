@@ -6,56 +6,24 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg"><img src="docs/assets/slogan-light.svg" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에."></picture></p>
 
-<p align="center"><img src="https://img.shields.io/badge/%EA%B3%A0%EA%B0%9D-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-136A62?style=flat-square&labelColor=243848" alt="고객 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B8%B0%EC%82%AC-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-2D578C?style=flat-square&labelColor=243848" alt="기사 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B4%80%EB%A6%AC%EC%9E%90-PC_%2B_%EB%AA%A8%EB%B0%94%EC%9D%BC-8B502A?style=flat-square&labelColor=243848" alt="관리자 PC + 모바일"><br><img src="https://img.shields.io/badge/Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.13"> <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic"> <img src="https://img.shields.io/badge/LangGraph-155E63?style=flat-square&logo=langgraph&logoColor=white" alt="LangGraph"> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"> <img src="https://img.shields.io/badge/uv-6E40C9?style=flat-square&logo=uv&logoColor=white" alt="uv"> <img src="https://img.shields.io/badge/Ruff-4B32C3?style=flat-square&logo=ruff&logoColor=white" alt="Ruff"> <img src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="pytest"><br><a href="https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/kimtaeyang88/PRS_project/backend-ci.yaml?branch=main&style=flat-square&label=Backend%20CI&logo=githubactions&logoColor=white&labelColor=243848" alt="Backend CI"></a> <a href="https://github.com/kimtaeyang88/PRS_project/commits/main/"><img src="https://img.shields.io/github/last-commit/kimtaeyang88/PRS_project?style=flat-square&label=Last%20Commit&logo=git&logoColor=white&labelColor=243848&color=475569" alt="Last Commit"></a> <img src="https://img.shields.io/badge/%EB%8B%A8%EA%B3%84-Backend_MVP-0F766E?style=flat-square&labelColor=243848" alt="단계 Backend MVP"></p>
+출국할 때 맡긴 차를 귀국 일정에 맞춰 돌려주는 인천공항 주차대행 서비스입니다. 고객·기사·관리자가 같은 예약에서 차량 상태와 인도 시각을 확인하고, 비대면 출고 시 주차비 환급까지 처리하도록 설계합니다.
 
-<p align="center"><code>예약</code>&nbsp;&nbsp;<code>배정</code>&nbsp;&nbsp;<code>차량 기록</code>&nbsp;&nbsp;<code>귀국편</code>&nbsp;&nbsp;<code>출고</code>&nbsp;&nbsp;<code>환급</code></p>
+<p align="center"><img src="https://img.shields.io/badge/%EA%B3%A0%EA%B0%9D-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-136A62?style=flat-square&labelColor=243848" alt="고객 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B8%B0%EC%82%AC-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-2D578C?style=flat-square&labelColor=243848" alt="기사 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B4%80%EB%A6%AC%EC%9E%90-PC_%2B_%EB%AA%A8%EB%B0%94%EC%9D%BC-8B502A?style=flat-square&labelColor=243848" alt="관리자 PC + 모바일"> <a href="https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/kimtaeyang88/PRS_project/backend-ci.yaml?branch=main&style=flat-square&label=Backend%20CI&logo=githubactions&logoColor=white&labelColor=243848" alt="Backend CI"></a></p>
 
-<table>
-<thead>
-<tr>
-<th width="180" align="center">개발 단계</th>
-<th width="180" align="center">화면 기획</th>
-<th width="180" align="center">업무 분담</th>
-<th width="180" align="center">백엔드</th>
-<th width="180" align="center">자동 검사</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="center">개발 중</td>
-<td align="center">세 역할</td>
-<td align="center">다섯 영역</td>
-<td align="center">Python 3.13</td>
-<td align="center"><a href="https://github.com/kimtaeyang88/PRS_project/actions">CI 기록</a></td>
-</tr>
-</tbody>
-</table>
-
-<p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="150" alt="서비스 흐름"></a>&nbsp;&nbsp;<a href="#status"><img src="docs/assets/go-status.svg" width="150" alt="개발 현황"></a>&nbsp;&nbsp;<a href="#start"><img src="docs/assets/go-start.svg" width="150" alt="빠른 실행"></a></p>
+<p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="104" alt="서비스 흐름"></a><a href="#status"><img src="docs/assets/go-status.svg" width="104" alt="개발 현황"></a><a href="#start"><img src="docs/assets/go-start.svg" width="104" alt="빠른 실행"></a></p>
 
 <details>
 <summary><b>📑 목차 한눈에 보기</b></summary>
 
 <table>
-<tbody>
-<tr>
-<td width="225"><a href="#scope">01 · 서비스 흐름</a></td>
-<td width="225"><a href="#demo">02 · 실시간 실행 데모</a></td>
-<td width="225"><a href="#show">03 · 역할별 화면 (2×2)</a></td>
-<td width="225"><a href="#status">04 · 로드맵 · 현황</a></td>
-</tr>
-<tr>
-<td width="225"><a href="#design">05 · 핵심 설계 결정</a></td>
-<td width="225"><a href="#architecture">06 · 구조 · 기술 선정 이유</a></td>
-<td width="225"><a href="#start">07 · 빠른 실행 · 검증</a></td>
-<td width="225"><a href="#team">08 · 활동 현황 · 팀 · 문서</a></td>
-</tr>
-</tbody>
+<tr><td width="450"><a href="#scope">01 · 서비스 흐름</a></td><td width="450"><a href="#demo">02 · 실행 결과 미리보기</a></td></tr>
+<tr><td width="450"><a href="#show">03 · 역할별 화면</a></td><td width="450"><a href="#status">04 · 개발 현황</a></td></tr>
+<tr><td width="450"><a href="#design">05 · 핵심 설계</a></td><td width="450"><a href="#architecture">06 · 구조와 기술 스택</a></td></tr>
+<tr><td width="450"><a href="#start">07 · 빠른 실행과 검증</a></td><td width="450"><a href="#team">08 · 저장소와 팀</a></td></tr>
+<tr><td width="450"><a href="#faq">09 · FAQ와 데이터 보호</a></td><td width="450"><a href="#docs">10 · 문서 지도와 출처</a></td></tr>
 </table>
 
 </details>
-
-출국할 때 맡긴 차를 귀국 일정에 맞춰 돌려주는 서비스입니다. 고객·기사·관리자가 같은 예약을 보며 차량 상태, 인도 시각, 비대면 주차비 환급까지 한 흐름으로 처리합니다.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg"><img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급"></picture></p>
 
@@ -80,13 +48,15 @@
 | **차량 증빙** | 단체 대화방에서 사진을 찾아 전달 | 예약별 인수 기록과 고객 공개 범위를 분리 관리 |
 | **귀국·정산** | 운항 변동과 영수증을 따로 확인 | 인도 방식 변경과 환급 내역을 한 예약에서 조회 |
 
-**운영 원칙** — 입고·출고 담당자 분리 · 고객 차량 1인 탑승 · 최종 배정 관리자 확정 · 사진·계좌 권한 분리
+**운영 원칙** — 입고·출고 업무별 담당 기사 기록 · 고객 차량 1인 탑승 · 최종 배정 관리자 확정 · 사진·계좌 권한 분리
 
 <a id="demo"></a>
 
-## 실행 미리보기 · 배정 규칙 & 자동 검증
+## 실행 결과 미리보기
 
-<p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="차부탁해 백엔드 터미널 실행 데모: pytest 367 통과 및 T1 09:00 → T2 09:40 연속 배정 경계 검증"></p>
+<p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
+
+기준 커밋 7467bd2 · 기사 361건과 메시지 응용 19건을 합쳐 380건 통과. 기사 테스트 중 공유 목데이터가 필요한 6건은 건너뛰고 예상 실패 10건은 별도로 집계했습니다. 공유 목데이터를 넣으면 기사 367건이 통과합니다.
 
 <a id="show"></a>
 
@@ -156,7 +126,7 @@
 
 | 항목 | 설계·구현 원칙 |
 | --- | --- |
-| **배정 권한** | AI 조정 범위를 제한하고 규칙으로 재검증 · 관리자 승인 후 확정 |
+| **배정 권한** | AI 조정안을 규칙으로 재검증하고 회사 차량을 제안할 때 관리자 승인 요청 |
 | **공항 이동** | 터미널 방향별 셔틀 출발표·승차·도보 시간을 합산해 연속 배정 판정 |
 | **안내문 감사** | 저장·결제 검증 후 이력 기록 · 감사 로그에서 이름·연락처·본문 제외 |
 | **차량 증빙** | 인수·출고 기록을 예약·담당자에 연결 · 보존·회수 정책 협의 중 |
@@ -169,12 +139,14 @@
 
 ## 구조와 기술 스택
 
+<p align="center"><img src="https://img.shields.io/badge/Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.13"> <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic"> <img src="https://img.shields.io/badge/LangGraph-155E63?style=flat-square&logo=langgraph&logoColor=white" alt="LangGraph"> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"> <img src="https://img.shields.io/badge/uv-6E40C9?style=flat-square&logo=uv&logoColor=white" alt="uv"> <img src="https://img.shields.io/badge/Ruff-4B32C3?style=flat-square&logo=ruff&logoColor=white" alt="Ruff"> <img src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="pytest"></p>
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/toolkit-light.svg"><img src="docs/assets/toolkit-light.svg" width="100%" alt="Python · Pydantic · LangGraph · uv · Ruff · pytest · GitHub Actions"></picture></p>
 
 | 기술 | 도입 이유 (Why?) | 상태 |
 | --- | --- | :---: |
 | **Python 3.13 · Pydantic** | 시간대(KST)·근무표·예약 경계 검증을 도메인 모델 수준에서 강제 | ✅ main |
-| **LangGraph** | 규칙 추천 → AI 미세조정 → 관리자 승인(HITL) 중단·재개 흐름을 상태 그래프로 분리 | ✅ main |
+| **LangGraph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
 | **uv · Ruff · pytest** | `uv.lock` 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
 | **FastAPI · PostgreSQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
 | **langchain-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측([pyproject.toml](backend/pyproject.toml)) | 📦 선언 |
@@ -237,19 +209,14 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 저장소 현황과 팀 차차
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 386건 이상 · 기여자 5명 · Python 100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 380건 통과 · 기여 계정 5개 · Python 100%"></picture></p>
 
-<table>
-<tbody>
-<tr>
-<td width="180" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt="yeji-jang"><br><b>@yeji-jang</b></a><br><sub>기사 배정 · Agent 3</sub></td>
-<td width="180" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt="Sangdon05"><br><b>@Sangdon05</b></a><br><sub>가능 기사 선별 · Agent 2</sub></td>
-<td width="180" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt="axfehlerlee"><br><b>@axfehlerlee</b></a><br><sub>확정 안내 · 메시지</sub></td>
-<td width="180" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt="Alexandros509"><br><b>@Alexandros509</b></a><br><sub>인원 예측(A1) · 차량 기록</sub></td>
-<td width="180" align="center"><a href="https://github.com/Brygmo"><img src="https://github.com/Brygmo.png?size=96" width="52" alt="Brygmo"><br><b>@Brygmo</b></a><br><sub>백엔드 CI · 환경 구성</sub></td>
-</tr>
-</tbody>
-</table>
+### 팀원별 담당 업무
+
+<table><tbody>
+<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt="yeji-jang"><br><sub><b>@yeji-&#8203;jang</b></sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt="Sangdon05"><br><sub><b>@Sangd&#8203;on05</b></sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt="axfehlerlee"><br><sub><b>@axfeh&#8203;lerlee</b></sub></a><br><sub>확정 안내 · 메시지</sub></td></tr>
+<tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt="Alexandros509"><br><sub><b>@Alexa&#8203;ndros509</b></sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt="kimtaeyang88"><br><sub><b>@kimta&#8203;eyang88</b></sub></a><br><sub>영수증</sub></td></tr>
+</tbody></table>
 
 | 영역 | 주요 산출물 |
 | --- | --- |
@@ -296,7 +263,7 @@ uv run --locked pytest -q tests/features/message/application
 <details>
 <summary>AI가 배정을 자동으로 확정하나요?</summary>
 
-아닙니다. 규칙을 통과한 추천안을 관리자가 검토·승인하며, 배정이 어려운 예약은 수동 확인 대상으로 남깁니다.
+아닙니다. 현재는 배치를 추천합니다. 회사 차량 활용을 제안한 경우에만 관리자 답변을 기다렸다가 처리를 이어갑니다.
 
 </details>
 

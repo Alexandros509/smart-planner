@@ -3,19 +3,19 @@
 <style>
 text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}
 @media(prefers-reduced-motion:no-preference){
-  .desk{animation:reveal 5s steps(36,end) -2s infinite}
-  @keyframes reveal{0%{width:90px}40%,92%{width:720px}100%{width:90px}}
+  .desk{animation:reveal 5s steps(26,end) -2s infinite}
+  @keyframes reveal{0%{width:106px}35%,100%{width:536px}}
   .s0{animation:t0 20s steps(1,end) -2s infinite}@keyframes t0{0%,100%{opacity:1}25%{opacity:0}}
   .s1{animation:t1 20s steps(1,end) -2s infinite}@keyframes t1{0%,100%{opacity:0}25%{opacity:1}50%{opacity:0}}
   .s2{animation:t2 20s steps(1,end) -2s infinite}@keyframes t2{0%,100%{opacity:0}50%{opacity:1}75%{opacity:0}}
   .s3{animation:t3 20s steps(1,end) -2s infinite}@keyframes t3{0%,100%{opacity:0}75%{opacity:1}}
 }
 </style>
-<defs><clipPath id="clip"><rect x="20" y="0" width="720" height="44" class="desk"/></clipPath></defs>
+<defs><clipPath id="clip"><rect x="150" y="0" width="536" height="44" class="desk"/></clipPath></defs>
 <g text-anchor="middle" font-size="22" font-weight="700" fill="#69d2c4" clip-path="url(#clip)">
-  <text x="380" y="30" opacity="1" class="s0">떠날 때는 가볍게, 돌아올 때는 제시간에.</text>
-  <text x="380" y="30" opacity="0" class="s1">예약 한 건에 인수부터 출고까지 담습니다.</text>
-  <text x="380" y="30" opacity="0" class="s2">귀국편이 늦어지면 인도 시각도 살펴봅니다.</text>
-  <text x="380" y="30" opacity="0" class="s3">주차 위치를 안내하고 환급까지 이어갑니다.</text>
+  <text textLength="432" lengthAdjust="spacingAndGlyphs" x="380" y="30" opacity="1" class="s0">떠날 때는 가볍게, 돌아올 때는 제시간에.</text>
+  <text textLength="432" lengthAdjust="spacingAndGlyphs" x="380" y="30" opacity="0" class="s1">예약 한 건에 인수부터 출고까지 담습니다.</text>
+  <text textLength="432" lengthAdjust="spacingAndGlyphs" x="380" y="30" opacity="0" class="s2">귀국편이 늦어지면 인도 시각도 살펴봅니다.</text>
+  <text textLength="432" lengthAdjust="spacingAndGlyphs" x="380" y="30" opacity="0" class="s3">주차 위치를 안내하고 환급까지 이어갑니다.</text>
 </g>
 </svg>

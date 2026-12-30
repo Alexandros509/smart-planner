@@ -16,7 +16,7 @@
 <rect x="402" y="52" width="132" height="8" rx="4" fill="#d97706"/>
 <text x="402" y="96" font-size="14.5" font-weight="500" fill="#59636e">☐  셔틀·이동 규칙 공통화 &amp; ①→②→③ 연결</text>
 <text x="402" y="130" font-size="14.5" font-weight="500" fill="#59636e">☐  차량 사진 목록 조회 · 업로드 연결</text>
-<text x="402" y="164" font-size="14.5" font-weight="500" fill="#59636e">☐  Agent 1 B-2 (gpt-6-luna · Langfuse)</text>
+<text x="402" y="164" font-size="14.5" font-weight="500" fill="#59636e">☐  Agent 1 조건부 AI 검토(B-2) · 품질 평가</text>
 <rect x="761" y="2" width="358" height="194" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
 <text x="782" y="36" font-size="17" font-weight="700" fill="#1f2328">Phase 3 · 웹 · 외부 연동</text>
 <text x="1098" y="36" font-size="14" font-weight="700" fill="#59636e" text-anchor="end">예정</text>
