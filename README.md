@@ -4,13 +4,13 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-title-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-title-light.svg"><img src="docs/assets/hero-title-light.svg" width="460" alt="차부탁해 · 인천공항 주차대행 예약 시스템"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg?v=7"><source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg?v=7"><img src="docs/assets/slogan-light.svg?v=7" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에."></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg"><img src="docs/assets/slogan-light.svg" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에."></picture></p>
 
 출국할 때 맡긴 차를 귀국 일정에 맞춰 돌려주는 인천공항 주차대행 서비스입니다. 고객·기사·관리자가 같은 예약에서 차량 상태와 인도 시각을 확인하고, 비대면 출고 시 주차비 환급까지 처리하도록 설계합니다.
 
 <p align="center"><img src="https://img.shields.io/badge/%EA%B3%A0%EA%B0%9D-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-136A62?style=flat-square&labelColor=243848" alt="고객 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B8%B0%EC%82%AC-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-2D578C?style=flat-square&labelColor=243848" alt="기사 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B4%80%EB%A6%AC%EC%9E%90-PC_%2B_%EB%AA%A8%EB%B0%94%EC%9D%BC-8B502A?style=flat-square&labelColor=243848" alt="관리자 PC + 모바일"> <a href="https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/kimtaeyang88/PRS_project/backend-ci.yaml?branch=main&style=flat-square&label=Backend%20CI&logo=githubactions&logoColor=white&labelColor=243848" alt="Backend CI"></a></p>
 
-<p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="96" alt="서비스 흐름"></a><a href="#status"><img src="docs/assets/go-status.svg" width="96" alt="개발 현황"></a><a href="#start"><img src="docs/assets/go-start.svg" width="96" alt="빠른 실행"></a></p>
+<p align="center"><a href="#scope"><picture><source media="(max-width: 520px)" srcset="docs/assets/nav-flow-sm.svg"><img src="docs/assets/nav-flow.svg" alt="서비스 흐름"></picture></a><a href="#status"><picture><source media="(max-width: 520px)" srcset="docs/assets/nav-status-sm.svg"><img src="docs/assets/nav-status.svg" alt="개발 현황"></picture></a><a href="#start"><picture><source media="(max-width: 520px)" srcset="docs/assets/nav-start-sm.svg"><img src="docs/assets/nav-start.svg" alt="빠른 실행"></picture></a></p>
 
 <details>
 <summary><b>📑 목차 한눈에 보기</b></summary>
@@ -54,7 +54,7 @@
 
 ## 실행 결과 미리보기
 
-<p align="center"><img src="docs/assets/demo-cli.svg?v=7" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
+<p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
 
 기준 커밋 7467bd2 · 기사 361건과 메시지 응용 19건을 합쳐 380건 통과. 기사 테스트 중 공유 목데이터가 필요한 6건은 건너뛰고 예상 실패 10건은 별도로 집계했습니다. 공유 목데이터를 넣으면 기사 367건이 통과합니다.
 
@@ -66,13 +66,13 @@
 <tbody>
 <tr>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-customer.svg?v=7" width="100%" alt="고객 · 모바일 웹 예시"><br><br>
+<img src="docs/assets/showcase-customer.svg" width="100%" alt="고객 · 모바일 웹 예시"><br><br>
 <b>고객 · 모바일 웹</b> &nbsp;<sub>기획 시안</sub><br>
 • 일정·귀국편 등록 및 예약 변경, 인수 사진 확인<br>
 • 비대면 출고 시 주차 위치 확인 후 영수증·환급 계좌 제출
 </td>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-admin.svg?v=7" width="100%" alt="관리자 · 모바일과 PC 예시"><br><br>
+<img src="docs/assets/showcase-admin.svg" width="100%" alt="관리자 · 모바일과 PC 예시"><br><br>
 <b>관리자 · 모바일·PC</b> &nbsp;<sub>기획 시안</sub><br>
 • 예약·입출고 목록에서 담당 기사 지정 및 재배정<br>
 • 귀국편 지연 시 시각 조정, 환급 검토 후 정산 내보내기
@@ -80,13 +80,13 @@
 </tr>
 <tr>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-driver.svg?v=7" width="100%" alt="기사 · 모바일 웹 예시"><br><br>
+<img src="docs/assets/showcase-driver.svg" width="100%" alt="기사 · 모바일 웹 예시"><br><br>
 <b>기사 · 모바일 웹</b> &nbsp;<sub>기획 시안</sub><br>
 • 배정 차량 확인 및 인수 당시 차량 상태 기록<br>
 • 출고 시 주차 위치·영수증 등록 및 완료 처리
 </td>
 <td width="450" valign="top">
-<img src="docs/assets/showcase-engine.svg?v=7" width="100%" alt="기사 배정과 확정 안내 예시"><br><br>
+<img src="docs/assets/showcase-engine.svg" width="100%" alt="기사 배정과 확정 안내 예시"><br><br>
 <b>기사 배정 · 확정 안내</b> &nbsp;<sub>main 구현 · 판정 예시</sub><br>
 • T1 09:00 인도 → 09:13 셔틀 → 도보 10분 → T2 09:40 입고 가능<br>
 • 예약 저장·결제 확인 시 <code>CHA-02</code> 확정 안내문 생성
@@ -103,7 +103,7 @@
 
 <sub>2026-12-30 `main` (PR #14) 기준 · 구현 표시는 적힌 범위에 한정</sub>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/roadmap-dark.svg?v=7"><source media="(prefers-color-scheme: light)" srcset="docs/assets/roadmap-light.svg?v=7"><img src="docs/assets/roadmap-light.svg?v=7" width="100%" alt="Phase 1 핵심 도메인 완료, Phase 2 통합·기록 진행 중, Phase 3 웹·외부 연동 예정"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/roadmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/roadmap-light.svg"><img src="docs/assets/roadmap-light.svg" width="100%" alt="Phase 1 핵심 도메인 완료, Phase 2 통합·기록 진행 중, Phase 3 웹·외부 연동 예정"></picture></p>
 
 <details>
 <summary>7개 영역별 세부 진행표 보기</summary>
@@ -209,7 +209,7 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 저장소 현황과 팀 차차
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg?v=7"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg?v=7"><img src="docs/assets/repo-stats-light.svg?v=7" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 380건 통과 · 기여 계정 5개 · Python 100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 380건 통과 · 기여 계정 5개 · Python 100%"></picture></p>
 
 ### 팀원별 담당 업무
 
