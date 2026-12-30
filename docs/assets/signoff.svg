@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="124" viewBox="0 0 1160 124" role="img" aria-label="차부탁해 · 팀 차차 · 문서 처음으로">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="132" viewBox="0 0 1160 132" role="img" aria-label="차부탁해 · 팀 차차 · 문서 처음으로">
 <title>차부탁해 · 팀 차차 · 문서 처음으로</title>
 <style>
 text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}
-.plane{transform:translate(195px,30px) rotate(-6deg)}
+.plane{transform:translate(195px,58px) rotate(-3deg)}
 @media(prefers-reduced-motion:no-preference){
   .w-back{animation:waveBack 10s linear infinite}
   .w-front{animation:waveFront 7s linear infinite}
@@ -12,27 +12,27 @@ text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',A
   @keyframes waveFront{from{transform:translateX(-580px)}to{transform:translateX(0)}}
   @keyframes dashFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
   @keyframes flyAcross{
-    0%{transform:translate(-50px,46px) rotate(-10deg);opacity:0}
+    0%{transform:translate(-50px,64px) rotate(-6deg);opacity:0}
     6%{opacity:1}
-    26%{transform:translate(290px,22px) rotate(-2deg)}
-    52%{transform:translate(580px,34px) rotate(6deg)}
-    76%{transform:translate(870px,44px) rotate(-3deg)}
+    28%{transform:translate(300px,52px) rotate(1deg)}
+    54%{transform:translate(580px,62px) rotate(4deg)}
+    78%{transform:translate(870px,68px) rotate(-4deg)}
     94%{opacity:1}
-    100%{transform:translate(1210px,24px) rotate(-7deg);opacity:0}
+    100%{transform:translate(1210px,56px) rotate(-5deg);opacity:0}
   }
 }
 </style>
 <defs>
-  <clipPath id="sf"><rect x="0" y="0" width="1160" height="124" rx="14"/></clipPath>
+  <clipPath id="sf"><rect x="0" y="0" width="1160" height="132" rx="14"/></clipPath>
 </defs>
 <g clip-path="url(#sf)">
-  <path class="w-back" d="M0 48 Q145 20 290 48 T580 48 T870 48 T1160 48 T1450 48 T1740 48 T2030 48 T2320 48 V124 H0 Z" fill="#d49a5d"/>
-  <path class="w-front" d="M0 60 Q145 84 290 60 T580 60 T870 60 T1160 60 T1450 60 T1740 60 T2030 60 T2320 60 V124 H0 Z" fill="#0e4e50"/>
-  <path class="trail" d="M-20 44 Q290 12 580 34 T1180 26" fill="none" stroke="#64b7aa" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round"/>
+  <path class="w-back" d="M0 24 Q145 4 290 24 T580 24 T870 24 T1160 24 T1450 24 T1740 24 T2030 24 T2320 24 V132 H0 Z" fill="#d49a5d"/>
+  <path class="w-front" d="M0 36 Q145 52 290 36 T580 36 T870 36 T1160 36 T1450 36 T1740 36 T2030 36 T2320 36 V132 H0 Z" fill="#0e4e50"/>
+  <path class="trail" d="M-20 62 Q290 48 580 62 T1180 56" fill="none" stroke="#64b7aa" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round"/>
   <g class="plane">
     <path d="M-18 -2 L4 -2 L-4 -14 L1 -14 L11 -2 L21 -2 Q26 -2 26 0 Q26 2 21 2 L11 2 L1 14 L-4 14 L4 2 L-18 2 L-23 7 L-26 7 L-23 0 L-26 -7 L-23 -7 Z" fill="#ffdc96" stroke="#0e4e50" stroke-width="1" stroke-linejoin="round"/>
   </g>
-  <rect x="372" y="58" width="416" height="54" rx="22" fill="#0e4e50" fill-opacity="0.92"/>
-  <text x="580" y="92" font-size="22" font-weight="700" text-anchor="middle" fill="#fff8eb">차부탁해　·　TEAM CHACHA　 ↑</text>
+  <rect x="372" y="76" width="416" height="46" rx="20" fill="#0b3e40" fill-opacity="0.92"/>
+  <text x="580" y="106" font-size="21" font-weight="700" text-anchor="middle" fill="#fff8eb">차부탁해　·　TEAM CHACHA　 ↑</text>
 </g>
 </svg>
