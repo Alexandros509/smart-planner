@@ -28,7 +28,7 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg"><img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급"></picture></p>
 
 > [!IMPORTANT]
-> `PRS_project`의 `main` 브랜치에서 **기사 배정 규칙**(Agent 1~3)과 **예약 안내문 생성**을 테스트할 수 있습니다.
+> `PRS_project`의 `main` 브랜치에서 **기사 배정 규칙**(Agent 1~3)과 **예약 확정 안내문 생성·검증과 감사 기록**을 테스트할 수 있습니다.
 > 역할별 웹 화면은 가상 예약 시안이며, 실제 발송·자동 배정 확정·운영 배포는 연결 전입니다.
 
 <p align="center"><img src="docs/assets/service-preview-3roles.svg" width="100%" alt="지연된 귀국편 한 건에 대한 고객의 주차비 청구, 기사의 위치 기록, 관리자의 환급 검토"></p>
@@ -60,9 +60,10 @@
 
 <p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
 
-**주요 기능 테스트 380건 통과** · `PRS_project@7467bd2`
+**빠른 실행 380건 통과** · `PRS_project@7467bd2`
 
-- 기사 배정 361건과 예약 안내문 생성 19건을 합한 결과입니다.
+- 위 두 명령은 기사 배정 361건과 메시지 응용 계층 19건을 검증합니다.
+- [Ubuntu CI 전체 결과](https://github.com/kimtaeyang88/PRS_project/actions/runs/52655290843)는 **403건 통과**입니다. 메시지 모듈 42건에는 응용 19건, 도메인 2건, 감사 로그 21건이 포함됩니다.
 - 기사 테스트에서 공유 목데이터가 필요한 6건은 건너뛰었고, 예상 실패 10건과 하위 테스트는 통과 합계에서 제외했습니다.
 
 <a id="show"></a>
@@ -118,7 +119,7 @@
 | 영역 | 상태 | 현재 범위와 남은 일 |
 | --- | :---: | --- |
 | **기사 배정** | ✅ main | `agent 1`(인원·근무표), `agent 2`(저장소·선별), `agent 3`(배치·AI 조정) 반영 · 공통 규칙 통합·연결 남음 |
-| **고객 안내** | ✅ main | 확정 문구 생성·감사 기록 구현 · 실제 발송·수신 확인 남음 |
+| **메시지 오케스트레이션** | ✅ 일부 구현 | CHA-02 생성·검증과 감사 기록 구현 · 수신자별 분기 및 외부 발송 연동 예정 |
 | **차량 기록** | 🚧 개발 중 | 예약별 사진 목록 조회 구현 중 · 업로드·고객 열람 연결 남음 |
 | **예약** | 📋 기획 | 일정·차량·연락처·귀국편 입력 및 예약 변경 |
 | **귀국편** | 📋 기획 | 운항 API 변동 감지 및 관리자 알림 |
@@ -126,6 +127,17 @@
 | **웹 화면** | 📋 기획 | 고객·기사 모바일 웹, 관리자 모바일·PC 웹 |
 
 </details>
+
+### 메시지 오케스트레이션
+
+**현재 구현** · 예약 확정 안내문(`CHA-02`)을 생성할 때 입력값과 템플릿을 검증합니다. 이름·연락처·예약번호·메시지 본문을 제외하고 생성 시작과 결과를 로컬 감사 로그에 기록합니다. Langfuse를 활성화하면 같은 실행 ID로 이력을 추적할 수 있습니다.
+
+**추가 개발 및 통합 예정**
+- 고객·관리자·기사별로 알림 조건을 구분합니다.
+- 관리자가 배정을 승인하고 저장한 뒤 기사에게 알립니다.
+- PostgreSQL Outbox에 발송 요청을 기록하고 중복 발송 방지와 실패·재시도를 관리합니다.
+
+> 현재 외부 발송은 연결 전입니다. 안내문 생성 성공만으로 실제 발송이나 수신을 확인할 수 없습니다.
 
 <a id="design"></a>
 
@@ -156,14 +168,15 @@
 | **LangGraph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
 | **uv · Ruff · pytest** | 잠금 파일 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
 | **FastAPI · PostgreSQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
-| **langchain-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/pyproject.toml) | 📦 선언 |
+| **Langfuse** | 메시지 생성 감사 로그 연동 및 실행 이력 추적 · 설정 시 활성화 | ✅ main |
+| **langchain-openai** | AI 모델 연동을 위한 [의존성](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/pyproject.toml) | 📦 선언 |
 | **웹 FSD · 운항 API · 알림톡** | 화면·규칙 분리 설계, 귀국편 변동 감지 및 고객 안내 발송 | 📋 기획 |
 
 ```mermaid
 flowchart TD
   A["고객 · 기사 · 관리자 웹 (기획)"] --> B["업무 흐름 조율 (설계)"]
   B --> C["driver · 기사 배정 (agent 1~3)"]
-  B --> D["message · 확정 안내문 생성"]
+  B --> D["message · CHA-02 생성 및 감사 기록"]
   B -.-> E["예약 · 차량 기록 · 정산 (통합 전)"]
 ```
 
@@ -174,7 +187,7 @@ flowchart TD
 frontend/               웹 화면 준비
 backend/
   features/driver/      공용 규칙 + agent 1(인원) · agent 2(선별) · agent 3(배치)
-  features/message/     예약 검증과 확정 안내문 생성
+  features/message/     입력·템플릿 검증, CHA-02 생성과 감사 기록
   wiring/               서비스와 구현체 연결
   tests/features/       기능별 단위·시나리오 테스트
 ```
@@ -208,7 +221,7 @@ uv run --locked pytest -q tests/features/message/application
 <details>
 <summary>Windows에서 전체 pytest 실행 시 참고</summary>
 
-`uv run --locked pytest -q` 전체 실행 시 POSIX 파일 잠금·권한을 검증하는 메시지 감사 파일 테스트 20건이 실패합니다([상세 안내](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/message/README.md)). 위 두 명령은 해당 테스트를 제외하고 실행됩니다.
+`uv run --locked pytest -q` 전체 실행 시 POSIX 파일 잠금·권한을 검증하는 메시지 감사 파일 테스트 20건이 실패합니다([상세 안내](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/message/README.md)). 위 빠른 실행 명령은 메시지 응용 계층만 검사합니다. Ubuntu에서 메시지 모듈 전체를 확인하려면 `uv run --locked pytest -q tests/features/message`를 실행합니다.
 
 </details>
 
@@ -216,12 +229,12 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 저장소 현황과 팀 차차
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="전체 브랜치 병합 PR 14건 · 주요 기능 테스트 380건 통과 · GitHub 기여 계정 5개 · 코드 바이트 기준 Python 100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="전체 브랜치 병합 PR 14건 · 주요 기능 테스트 403건 통과 · GitHub 기여 계정 5개 · 코드 바이트 기준 Python 100%"></picture></p>
 
 ### 팀원별 담당 업무
 
 <table><tbody>
-<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt=""><br><sub>yeji-jang</sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt=""><br><sub>Sangdon05</sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt=""><br><sub>axfehlerlee</sub></a><br><sub>확정 안내 · 메시지</sub></td></tr>
+<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt=""><br><sub>yeji-jang</sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt=""><br><sub>Sangdon05</sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt=""><br><sub>axfehlerlee</sub></a><br><sub>메시지 오케스트레이션<br>(고객·관리자·기사 알림)</sub></td></tr>
 <tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt=""><br><sub>Alexandros509</sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt=""><br><sub>kimtaeyang88</sub></a><br><sub>영수증</sub></td></tr>
 </tbody></table>
 
@@ -231,7 +244,7 @@ uv run --locked pytest -q tests/features/message/application
 | **기사** | 전날 필요 인원, 출근 가능 후보, 배치 추천안 |
 | **차량 기록** | 차량별 사진·영상과 담당자, 고객 열람 범위 |
 | **영수증·정산** | 지출 증빙, 환급 신청, 검토·정산 결과 |
-| **메시지** | 확정 안내 문구 및 생성·발송·수신 상태 구분 |
+| **메시지** | 메시지 오케스트레이션 · 고객·관리자·기사 알림 |
 
 최신 `main`에서 `feature/*` 브랜치로 분기해 한 가지 변경을 PR 하나에 담고, 리뷰 승인 후 작성자가 병합합니다. · [최근 커밋](https://github.com/kimtaeyang88/PRS_project/commits/main/) · [기여자](https://github.com/kimtaeyang88/PRS_project/graphs/contributors) · [진행 중인 PR](https://github.com/kimtaeyang88/PRS_project/pulls)
 
@@ -300,7 +313,7 @@ uv run --locked pytest -q tests/features/message/application
 <td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/tests/features/driver/agent_3/domain/test_chaining.py"><b>06 · 연속 배정 테스트</b></a><br><sub>이동·환승 1분 경계 사례</sub></td>
 </tr>
 <tr>
-<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/message/README.md"><b>07 · 안내문 모듈</b></a><br><sub>확정 문구·감사·재시도 규칙</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/message/README.md"><b>07 · 메시지 모듈</b></a><br><sub>감사 로그와 Langfuse 설정</sub></td>
 <td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/docs/references/github_commit_rules.md"><b>08 · 커밋 컨벤션</b></a><br><sub>브랜치와 커밋 작성 규칙</sub></td>
 <td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/.github/pull_request_template.md"><b>09 · PR 작성 양식</b></a><br><sub>리뷰 체크리스트와 영향 범위</sub></td>
 </tr>
