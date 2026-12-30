@@ -1,33 +1,14 @@
 <a id="home"></a>
 
-<div align="center">
+<p align="center"><img src="docs/assets/airport-dawn.jpg" width="100%" alt="인천공항 T2 전경과 흰 승용차 옆 인도에서 키를 주고받는 고객과 기사"></p>
 
-<img src="docs/assets/airport-dawn.jpg" width="100%" alt="인천공항 T2 전경과 흰 승용차 옆 인도에서 키를 주고받는 고객과 기사">
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-title-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-title-light.svg"><img src="docs/assets/hero-title-light.svg" width="460" alt="차부탁해 · 인천공항 주차대행 예약 시스템"></picture></p>
 
-<br>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg"><img src="docs/assets/slogan-light.svg" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에."></picture></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-title-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-title-light.svg">
-  <img src="docs/assets/hero-title-light.svg" width="460" alt="차부탁해 · 인천공항 주차대행 예약 시스템">
-</picture>
+<p align="center"><img src="docs/assets/roles.svg" width="560" alt="고객 모바일 웹 · 기사 모바일 웹 · 관리자 PC+모바일"><br><img src="docs/assets/build.svg" width="560" alt="Python 3.13 · Backend 개발 중 · CI GitHub Actions"></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/slogan-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/slogan-light.svg">
-  <img src="docs/assets/slogan-light.svg" width="640" alt="떠날 때는 가볍게, 돌아올 때는 제시간에.">
-</picture>
-
-<br>
-
-<img src="docs/assets/roles.svg" width="560" alt="고객 모바일 웹 · 기사 모바일 웹 · 관리자 PC+모바일"><br>
-<img src="docs/assets/build.svg" width="560" alt="Python 3.13 · Backend 개발 중 · CI GitHub Actions">
-
-<br><br>
-
-<code>예약</code>&nbsp;&nbsp;<code>배정</code>&nbsp;&nbsp;<code>차량 기록</code>&nbsp;&nbsp;<code>귀국편</code>&nbsp;&nbsp;<code>출고</code>&nbsp;&nbsp;<code>환급</code>
-
-<br><br>
+<p align="center"><code>예약</code>&nbsp;&nbsp;<code>배정</code>&nbsp;&nbsp;<code>차량 기록</code>&nbsp;&nbsp;<code>귀국편</code>&nbsp;&nbsp;<code>출고</code>&nbsp;&nbsp;<code>환급</code></p>
 
 <table>
 <thead>
@@ -50,37 +31,19 @@
 </tbody>
 </table>
 
-<br>
-
-<a href="#scope"><img src="docs/assets/go-flow.svg" width="150" alt="서비스 흐름"></a>&nbsp;&nbsp;<a href="#status"><img src="docs/assets/go-status.svg" width="150" alt="개발 현황"></a>&nbsp;&nbsp;<a href="#start"><img src="docs/assets/go-start.svg" width="150" alt="빠른 실행"></a>
-
-</div>
-
-<br>
+<p align="center"><a href="#scope"><img src="docs/assets/go-flow.svg" width="150" alt="서비스 흐름"></a>&nbsp;&nbsp;<a href="#status"><img src="docs/assets/go-status.svg" width="150" alt="개발 현황"></a>&nbsp;&nbsp;<a href="#start"><img src="docs/assets/go-start.svg" width="150" alt="빠른 실행"></a></p>
 
 출국할 때 맡긴 차를 귀국 일정에 맞춰 돌려주는 서비스입니다. 고객·기사·관리자가 같은 예약을 보며 차량 상태, 인도 시각, 비대면 주차비 환급까지 한 흐름으로 처리합니다.
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg">
-  <img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급">
-</picture>
-
-</div>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg"><img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급"></picture></p>
 
 > [!IMPORTANT]
 > 현재 `main` 브랜치에서 **기사 배정 규칙(agent 1~3)**과 **예약 안내문 생성**을 테스트할 수 있습니다.
 > 역할별 웹 화면은 가상 예약 시안이며, 실제 발송·자동 배정 확정·운영 배포는 연결 전입니다.
 
-<div align="center">
+<p align="center"><img src="docs/assets/service-preview-3roles.svg" width="100%" alt="지연된 귀국편 한 건에 대한 고객의 주차비 청구, 기사의 위치 기록, 관리자의 환급 검토"></p>
 
-<img src="docs/assets/service-preview-3roles.svg" width="100%" alt="지연된 귀국편 한 건에 대한 고객의 주차비 청구, 기사의 위치 기록, 관리자의 환급 검토">
-
-<sub>가상 예약 024 · T1 B구역 비대면 출고 및 고객 결제 주차비 6,000원 환급 검토 시안</sub>
-
-</div>
+<p align="center"><sub>가상 예약 024 · T1 B구역 비대면 출고 및 고객 결제 주차비 6,000원 환급 검토 시안</sub></p>
 
 <a id="scope"></a>
 
@@ -169,15 +132,7 @@
 
 ## 구조와 기술 스택
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolkit-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/toolkit-light.svg">
-  <img src="docs/assets/toolkit-light.svg" width="100%" alt="Python · Pydantic · LangGraph · uv · Ruff · pytest · GitHub Actions">
-</picture>
-
-</div>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/toolkit-light.svg"><img src="docs/assets/toolkit-light.svg" width="100%" alt="Python · Pydantic · LangGraph · uv · Ruff · pytest · GitHub Actions"></picture></p>
 
 | 구분 | 기술 | 적용 범위 |
 | --- | --- | --- |
@@ -329,7 +284,5 @@ uv run --locked pytest -q tests/features/message/application
 - 셔틀 시간표: [공항 03번](https://www.airport.kr/ap_ko/990/subview.do) · [공항 04번](https://www.airport.kr/ap_ko/6601/subview.do) 정류장별 출발표 참고 *(운영 전 최신 시각 확인 필요)*
 - 공항 안내: [T1](https://www.airport.kr/ap_ko/960/subview.do) · [T2](https://www.airport.kr/ap_ko/961/subview.do) 3층 전면도로는 주차대행 금지 구역이며, 표지 일러스트는 서비스 설명용입니다.
 - 표지 참고: Wikimedia Commons Choikwangmo25 인천공항 T2 사진 2종(CC0) 참고 제작
-
-<br>
 
 <p align="center"><a href="#home"><img src="docs/assets/signoff.svg" width="100%" alt="차부탁해 · 팀 차차 · 맨 위로"></a></p>
