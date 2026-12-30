@@ -153,10 +153,10 @@
 | 기술 | 도입 이유 | 상태 |
 | --- | --- | :---: |
 | **Python 3.13 · Pydantic** | 시간대(KST)·근무표·예약 경계 검증을 도메인 모델 수준에서 강제 | ✅ main |
-| **Lang&#8203;Graph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
+| **LangGraph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
 | **uv · Ruff · pytest** | 잠금 파일 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
-| **FastAPI · Postgre&#8203;SQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
-| **langchain&#8203;-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/pyproject.toml) | 📦 선언 |
+| **FastAPI · PostgreSQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
+| **langchain-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/pyproject.toml) | 📦 선언 |
 | **웹 FSD · 운항 API · 알림톡** | 화면·규칙 분리 설계, 귀국편 변동 감지 및 고객 안내 발송 | 📋 기획 |
 
 ```mermaid
@@ -216,13 +216,13 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 저장소 현황과 팀 차차
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="Merged PR 14건 · 자동 검증 테스트 380건 통과 · 기여 계정 5개 · Python 100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="전체 브랜치 병합 PR 14건 · 주요 기능 테스트 380건 통과 · GitHub 기여 계정 5개 · 코드 바이트 기준 Python 100%"></picture></p>
 
 ### 팀원별 담당 업무
 
 <table><tbody>
-<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt=""><br><sub><b>@yeji-<wbr>jang</b></sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt=""><br><sub><b>@Sangd<wbr>on05</b></sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt=""><br><sub><b>@axfeh<wbr>lerlee</b></sub></a><br><sub>확정 안내 · 메시지</sub></td></tr>
-<tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt=""><br><sub><b>@Alexa<wbr>ndros509</b></sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt=""><br><sub><b>@kimta<wbr>eyang88</b></sub></a><br><sub>영수증</sub></td></tr>
+<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt=""><br><sub>yeji-jang</sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt=""><br><sub>Sangdon05</sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt=""><br><sub>axfehlerlee</sub></a><br><sub>확정 안내 · 메시지</sub></td></tr>
+<tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt=""><br><sub>Alexandros509</sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt=""><br><sub>kimtaeyang88</sub></a><br><sub>영수증</sub></td></tr>
 </tbody></table>
 
 | 영역 | 주요 산출물 |
