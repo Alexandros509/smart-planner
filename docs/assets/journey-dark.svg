@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="96" viewBox="0 0 1120 96" role="img" aria-label="6단계 서비스 흐름: 예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급">
+<title>6단계 서비스 흐름</title>
+<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif}</style>
+<rect x="4" y="8" width="162" height="80" rx="14" fill="#13292c" stroke="#1f4d4a" stroke-width="1.5"/>
+<text x="85.0" y="35" font-size="13" font-weight="700" fill="#66d2c3" text-anchor="middle" letter-spacing="1.2">STEP 01</text>
+<text x="85.0" y="66" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle">예약 · 확정</text>
+<text x="180.0" y="55" font-size="18" font-weight="700" fill="#52697a" text-anchor="middle">→</text>
+<rect x="194" y="8" width="162" height="80" rx="14" fill="#13292c" stroke="#1f4d4a" stroke-width="1.5"/>
+<text x="275.0" y="35" font-size="13" font-weight="700" fill="#66d2c3" text-anchor="middle" letter-spacing="1.2">STEP 02</text>
+<text x="275.0" y="66" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle">기사 배정</text>
+<text x="370.0" y="55" font-size="18" font-weight="700" fill="#52697a" text-anchor="middle">→</text>
+<rect x="384" y="8" width="162" height="80" rx="14" fill="#13292c" stroke="#1f4d4a" stroke-width="1.5"/>
+<text x="465.0" y="35" font-size="13" font-weight="700" fill="#66d2c3" text-anchor="middle" letter-spacing="1.2">STEP 03</text>
+<text x="465.0" y="66" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle">인수 · 촬영</text>
+<text x="560.0" y="55" font-size="18" font-weight="700" fill="#52697a" text-anchor="middle">→</text>
+<rect x="574" y="8" width="162" height="80" rx="14" fill="#13292c" stroke="#1f4d4a" stroke-width="1.5"/>
+<text x="655.0" y="35" font-size="13" font-weight="700" fill="#66d2c3" text-anchor="middle" letter-spacing="1.2">STEP 04</text>
+<text x="655.0" y="66" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle">귀국편 확인</text>
+<text x="750.0" y="55" font-size="18" font-weight="700" fill="#52697a" text-anchor="middle">→</text>
+<rect x="764" y="8" width="162" height="80" rx="14" fill="#13292c" stroke="#1f4d4a" stroke-width="1.5"/>
+<text x="845.0" y="35" font-size="13" font-weight="700" fill="#66d2c3" text-anchor="middle" letter-spacing="1.2">STEP 05</text>
+<text x="845.0" y="66" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle">차량 인도</text>
+<text x="940.0" y="55" font-size="18" font-weight="700" fill="#52697a" text-anchor="middle">→</text>
+<rect x="954" y="8" width="162" height="80" rx="14" fill="#13292c" stroke="#1f4d4a" stroke-width="1.5"/>
+<text x="1035.0" y="35" font-size="13" font-weight="700" fill="#66d2c3" text-anchor="middle" letter-spacing="1.2">STEP 06</text>
+<text x="1035.0" y="66" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle">필요 시 환급</text>
+</svg>
