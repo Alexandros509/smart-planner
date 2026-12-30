@@ -229,7 +229,7 @@ uv run --locked pytest -q tests/features/message/application
 
 ## 저장소 현황과 팀 차차
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/repo-stats-light.svg"><img src="docs/assets/repo-stats-light.svg" width="100%" alt="전체 브랜치 병합 PR 14건 · 주요 기능 테스트 403건 통과 · GitHub 기여 계정 5개 · 코드 바이트 기준 Python 100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Alexandros509/smart-planner/refs/heads/readme-stats/repo-stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Alexandros509/smart-planner/refs/heads/readme-stats/repo-stats-light.svg"><img src="https://raw.githubusercontent.com/Alexandros509/smart-planner/refs/heads/readme-stats/repo-stats-light.svg" width="100%" alt="PRS_project 전체 병합 PR · 기사 및 메시지 테스트 통과 수 · 기여 계정 · 주요 언어"></picture></p>
 
 ### 팀원별 담당 업무
 
