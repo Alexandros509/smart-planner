@@ -10,7 +10,7 @@
 
 <p align="center"><img src="https://img.shields.io/badge/%EA%B3%A0%EA%B0%9D-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-136A62?style=flat-square&labelColor=243848" alt="고객 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B8%B0%EC%82%AC-%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9-2D578C?style=flat-square&labelColor=243848" alt="기사 모바일 웹"> <img src="https://img.shields.io/badge/%EA%B4%80%EB%A6%AC%EC%9E%90-PC_%2B_%EB%AA%A8%EB%B0%94%EC%9D%BC-8B502A?style=flat-square&labelColor=243848" alt="관리자 PC + 모바일"> <a href="https://github.com/kimtaeyang88/PRS_project/actions/workflows/backend-ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/kimtaeyang88/PRS_project/backend-ci.yaml?branch=main&style=flat-square&label=Backend%20CI&logo=githubactions&logoColor=white&labelColor=243848" alt="Backend CI"></a></p>
 
-<p align="center"><a href="#scope"><picture><source media="(max-width: 520px)" srcset="docs/assets/nav-flow-sm.svg"><img src="docs/assets/nav-flow.svg" alt="서비스 흐름"></picture></a><a href="#status"><picture><source media="(max-width: 520px)" srcset="docs/assets/nav-status-sm.svg"><img src="docs/assets/nav-status.svg" alt="개발 현황"></picture></a><a href="#start"><picture><source media="(max-width: 520px)" srcset="docs/assets/nav-start-sm.svg"><img src="docs/assets/nav-start.svg" alt="빠른 실행"></picture></a></p>
+<p align="center"><a href="#scope"><picture><source media="(max-width: 355px)" srcset="docs/assets/nav-flow-xs.svg"><source media="(max-width: 520px)" srcset="docs/assets/nav-flow-sm.svg"><img src="docs/assets/nav-flow.svg" alt="서비스 흐름"></picture></a><a href="#status"><picture><source media="(max-width: 355px)" srcset="docs/assets/nav-status-xs.svg"><source media="(max-width: 520px)" srcset="docs/assets/nav-status-sm.svg"><img src="docs/assets/nav-status.svg" alt="개발 현황"></picture></a><a href="#start"><picture><source media="(max-width: 355px)" srcset="docs/assets/nav-start-xs.svg"><source media="(max-width: 520px)" srcset="docs/assets/nav-start-sm.svg"><img src="docs/assets/nav-start.svg" alt="빠른 실행"></picture></a></p>
 
 <details>
 <summary><b>📑 목차 한눈에 보기</b></summary>
@@ -143,13 +143,13 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/toolkit-light.svg"><img src="docs/assets/toolkit-light.svg" width="100%" alt="Python · Pydantic · LangGraph · uv · Ruff · pytest · GitHub Actions"></picture></p>
 
-| 기술 | 도입 이유 (Why?) | 상태 |
+| 기술 | 도입 이유 | 상태 |
 | --- | --- | :---: |
 | **Python 3.13 · Pydantic** | 시간대(KST)·근무표·예약 경계 검증을 도메인 모델 수준에서 강제 | ✅ main |
-| **LangGraph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
-| **uv · Ruff · pytest** | `uv.lock` 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
-| **FastAPI · PostgreSQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
-| **langchain-<wbr>openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](backend/pyproject.toml) | 📦 선언 |
+| **Lang&#8203;Graph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
+| **uv · Ruff · pytest** | 잠금 파일 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
+| **FastAPI · Postgre&#8203;SQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
+| **langchain&#8203;-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](backend/pyproject.toml) | 📦 선언 |
 | **웹 FSD · 운항 API · 알림톡** | 화면·규칙 분리 설계, 귀국편 변동 감지 및 고객 안내 발송 | 📋 기획 |
 
 ```mermaid
