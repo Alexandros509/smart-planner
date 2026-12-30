@@ -1,0 +1,71 @@
+name: readme-stats
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * *' # 06:23 KST
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/readme-stats.yaml
+      - .github/scripts/readme_stats.py
+      - .github/scripts/publish_stats.sh
+      - docs/assets/repo-stats-*.svg
+
+permissions: {}
+concurrency:
+  group: smart-planner-readme-stats
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.repository == 'Alexandros509/smart-planner' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    outputs:
+      counts: ${{ steps.count.outputs.counts }}
+      source: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: source
+        name: Read public PRS_project main
+        run: |
+          git clone --depth=1 --branch main --single-branch https://github.com/kimtaeyang88/PRS_project.git "$RUNNER_TEMP/prs"
+          echo "sha=$(git -C "$RUNNER_TEMP/prs" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Run driver and message tests
+        working-directory: ${{ runner.temp }}/prs/backend
+        run: |
+          uv sync --locked
+          uv run --locked pytest -q tests/features/driver tests/features/message --junitxml="$RUNNER_TEMP/backend.xml"
+      - name: Count passing cases
+        id: count
+        run: |
+          python3 -I .github/scripts/readme_stats.py --xml "$RUNNER_TEMP/backend.xml" --export "$RUNNER_TEMP/counts.json"
+          echo "counts=$(cat "$RUNNER_TEMP/counts.json")" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify source revision and render both themes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNTS: ${{ needs.measure.outputs.counts }}
+          SOURCE: ${{ needs.measure.outputs.source }}
+        run: |
+          test "$SOURCE" = "$(gh api repos/kimtaeyang88/PRS_project/commits/main --jq .sha)"
+          printf '%s' "$COUNTS" > "$RUNNER_TEMP/counts.json"
+          python3 -I .github/scripts/readme_stats.py --counts "$RUNNER_TEMP/counts.json"
+      - name: Publish only changed cards
+        run: bash .github/scripts/publish_stats.sh --publish
