@@ -28,18 +28,22 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/journey-light.svg"><img src="docs/assets/journey-light.svg" width="100%" alt="예약·확정 → 기사 배정 → 인수·촬영 → 귀국편 확인 → 차량 인도 → 필요 시 환급"></picture></p>
 
 > [!IMPORTANT]
-> 현재 `main` 브랜치에서 **기사 배정 규칙**(Agent 1~3)과 **예약 안내문 생성**을 테스트할 수 있습니다.
+> `PRS_project`의 `main` 브랜치에서 **기사 배정 규칙**(Agent 1~3)과 **예약 안내문 생성**을 테스트할 수 있습니다.
 > 역할별 웹 화면은 가상 예약 시안이며, 실제 발송·자동 배정 확정·운영 배포는 연결 전입니다.
 
 <p align="center"><img src="docs/assets/service-preview-3roles.svg" width="100%" alt="지연된 귀국편 한 건에 대한 고객의 주차비 청구, 기사의 위치 기록, 관리자의 환급 검토"></p>
 
 <p align="center"><sub>가상 예약 024 · T1 B구역 비대면 출고 및 고객 결제 주차비 6,000원 환급 검토 시안</sub></p>
 
+- **고객**은 주차 위치를 확인하고 결제한 주차비의 환급을 신청합니다.
+- **기사**는 차량 사진과 주차 위치를 예약에 기록합니다.
+- **관리자**는 영수증을 검토하고 정산 자료를 내보냅니다.
+
 <a id="scope"></a>
 
 ## 서비스 흐름과 개선 방향
 
-귀국편이 지연되면 대면 가능 여부를 먼저 확인합니다. 비대면으로 전환하면 단기주차장 위치를 안내하고 고객이 선결제한 요금을 환급합니다.
+계획한 서비스 흐름에서는 귀국편이 지연되면 대면 가능 여부를 먼저 확인합니다. 비대면으로 전환하면 단기주차장 위치를 안내하고 고객이 선결제한 요금의 환급 신청을 받습니다.
 
 | 업무 | 기존 수작업 | 차부탁해 개선 방향 |
 | --- | --- | --- |
@@ -48,7 +52,7 @@
 | **차량 증빙** | 단체 대화방에서 사진을 찾아 전달 | 예약별 인수 기록과 고객 공개 범위를 분리 관리 |
 | **귀국·정산** | 운항 변동과 영수증을 따로 확인 | 인도 방식 변경과 환급 내역을 한 예약에서 조회 |
 
-**운영 원칙** — 입고·출고 업무별 담당 기사 기록 · 고객 차량 1인 탑승 · 최종 배정 관리자 확정 · 사진·계좌 권한 분리
+**운영 원칙(설계 기준)** — 입고·출고 업무별 담당 기사 기록 · 고객 차량 1인 탑승 · 최종 배정 관리자 확정 · 사진·계좌 권한 분리
 
 <a id="demo"></a>
 
@@ -56,7 +60,10 @@
 
 <p align="center"><img src="docs/assets/demo-cli.svg" width="100%" alt="기사 361건과 메시지 응용 19건 통과 · 연속 배정과 예약 확정은 별개 판정"></p>
 
-기준 커밋 7467bd2 · 기사 361건과 메시지 응용 19건을 합쳐 380건 통과. 기사 테스트 중 공유 목데이터가 필요한 6건은 건너뛰고 예상 실패 10건은 별도로 집계했습니다. 공유 목데이터를 넣으면 기사 367건이 통과합니다.
+**주요 기능 테스트 380건 통과** · `PRS_project@7467bd2`
+
+- 기사 배정 361건과 예약 안내문 생성 19건을 합한 결과입니다.
+- 기사 테스트에서 공유 목데이터가 필요한 6건은 건너뛰었고, 예상 실패 10건과 하위 테스트는 통과 합계에서 제외했습니다.
 
 <a id="show"></a>
 
@@ -127,13 +134,13 @@
 | 항목 | 설계·구현 원칙 |
 | --- | --- |
 | **배정 권한** | AI 조정안을 규칙으로 재검증하고 회사 차량을 제안할 때 관리자 승인 요청 |
-| **공항 이동** | 터미널 방향별 셔틀 출발표·승차·도보 시간을 합산해 연속 배정 판정 |
-| **안내문 감사** | 저장·결제 검증 후 이력 기록 · 감사 로그에서 이름·연락처·본문 제외 |
+| **공항 이동** | 방향별 시간표에서 다음 셔틀을 찾고 대기·승차·하차 후 도보 시간을 합산해 연속 배정 판정 |
+| **안내문 감사** | 안내문 생성 시작·실패·완료 이력 기록 · 감사 로그에서 이름·연락처·본문 제외 |
 | **차량 증빙** | 인수·출고 기록을 예약·담당자에 연결 · 보존·회수 정책 협의 중 |
 | **귀국편 대응** | 지연은 배정 재검토, 결항은 고객과 일정 재협의 흐름으로 분리 |
 | **코드 경계** | 프런트·도메인 규칙 분리 · 기능 간 흐름은 `workflows` 계층에서 조율 |
 
-> [설계 문서](docs/references/architecture.md) · [전날 인원 예측](backend/features/driver/agent_1/domain/headcount.py) · [후보 선별](backend/features/driver/agent_2/application/select_service.py) · [조정 규칙](backend/features/driver/agent_3/domain/ai_adjustment.py) · [이동 시간](backend/features/driver/agent_3/domain/travel_times.py)
+> [설계 문서](https://github.com/kimtaeyang88/PRS_project/blob/main/docs/references/architecture.md) · [전날 인원 예측](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_1/domain/headcount.py) · [후보 선별](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_2/application/select_service.py) · [조정 규칙](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_3/domain/ai_adjustment.py) · [이동 시간](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_3/domain/travel_times.py)
 
 <a id="architecture"></a>
 
@@ -149,7 +156,7 @@
 | **Lang&#8203;Graph** | 규칙 추천·선택적 AI 조정 및 회사 차량 제안 시 관리자 승인(HITL) | ✅ main |
 | **uv · Ruff · pytest** | 잠금 파일 기반 동일 환경 재현과 PR 단계 자동 스타일·회귀 검사 | ✅ main |
 | **FastAPI · Postgre&#8203;SQL** | 비동기 API 계층과 예약·배정·차량 기록 트랜잭션 정합성 확보 | 📦 선언 |
-| **langchain&#8203;-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](backend/pyproject.toml) | 📦 선언 |
+| **langchain&#8203;-openai · Langfuse** | 구조화 AI 모델 교체 유연성 및 호출 지표 관측 · [의존성](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/pyproject.toml) | 📦 선언 |
 | **웹 FSD · 운항 API · 알림톡** | 화면·규칙 분리 설계, 귀국편 변동 감지 및 고객 안내 발송 | 📋 기획 |
 
 ```mermaid
@@ -196,12 +203,12 @@ uv run --locked pytest -q tests/features/message/application
 | --- | --- |
 | **Ruff** | `uv run --locked ruff check .` · `uv run --locked ruff format --check .` |
 | **pytest** | 기사 배정(`agent 1~3` 포함)과 안내문 생성 로직을 각각 검증 |
-| **Ubuntu CI** | [워크플로 설정](.github/workflows/backend-ci.yaml) · [실행 기록](https://github.com/kimtaeyang88/PRS_project/actions) |
+| **Ubuntu CI** | [워크플로 설정](https://github.com/kimtaeyang88/PRS_project/blob/main/.github/workflows/backend-ci.yaml) · [실행 기록](https://github.com/kimtaeyang88/PRS_project/actions) |
 
 <details>
 <summary>Windows에서 전체 pytest 실행 시 참고</summary>
 
-`uv run --locked pytest -q` 전체 실행 시 POSIX 파일 잠금·권한을 검증하는 메시지 감사 파일 테스트 20건이 실패합니다([상세 안내](backend/features/message/README.md)). 위 두 명령은 해당 테스트를 제외하고 실행됩니다.
+`uv run --locked pytest -q` 전체 실행 시 POSIX 파일 잠금·권한을 검증하는 메시지 감사 파일 테스트 20건이 실패합니다([상세 안내](https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/message/README.md)). 위 두 명령은 해당 테스트를 제외하고 실행됩니다.
 
 </details>
 
@@ -214,8 +221,8 @@ uv run --locked pytest -q tests/features/message/application
 ### 팀원별 담당 업무
 
 <table><tbody>
-<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt="yeji-jang"><br><sub><b>@yeji-&#8203;jang</b></sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt="Sangdon05"><br><sub><b>@Sangd&#8203;on05</b></sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt="axfehlerlee"><br><sub><b>@axfeh&#8203;lerlee</b></sub></a><br><sub>확정 안내 · 메시지</sub></td></tr>
-<tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt="Alexandros509"><br><sub><b>@Alexa&#8203;ndros509</b></sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt="kimtaeyang88"><br><sub><b>@kimta&#8203;eyang88</b></sub></a><br><sub>영수증</sub></td></tr>
+<tr><td colspan="2" width="300" align="center"><a href="https://github.com/yeji-jang"><img src="https://github.com/yeji-jang.png?size=96" width="52" alt=""><br><sub><b>@yeji-<wbr>jang</b></sub></a><br><sub>기사 배정 · Agent 3</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/Sangdon05"><img src="https://github.com/Sangdon05.png?size=96" width="52" alt=""><br><sub><b>@Sangd<wbr>on05</b></sub></a><br><sub>가능 기사 선별 · Agent 2</sub></td><td colspan="2" width="300" align="center"><a href="https://github.com/axfehlerlee"><img src="https://github.com/axfehlerlee.png?size=96" width="52" alt=""><br><sub><b>@axfeh<wbr>lerlee</b></sub></a><br><sub>확정 안내 · 메시지</sub></td></tr>
+<tr><td colspan="3" width="450" align="center"><a href="https://github.com/Alexandros509"><img src="https://github.com/Alexandros509.png?size=96" width="52" alt=""><br><sub><b>@Alexa<wbr>ndros509</b></sub></a><br><sub>인원 예측 · Agent 1 · 차량 기록</sub></td><td colspan="3" width="450" align="center"><a href="https://github.com/kimtaeyang88"><img src="https://github.com/kimtaeyang88.png?size=96" width="52" alt=""><br><sub><b>@kimta<wbr>eyang88</b></sub></a><br><sub>영수증</sub></td></tr>
 </tbody></table>
 
 | 영역 | 주요 산출물 |
@@ -235,7 +242,7 @@ uv run --locked pytest -q tests/features/message/application
 <details>
 <summary>비대면 출고 주차비는 누가 부담하나요?</summary>
 
-고객이 단기주차장 요금을 먼저 결제하고 영수증과 환급 계좌를 제출하면, 관리자가 검토 후 송금하는 흐름입니다.
+고객이 단기주차장 요금을 먼저 결제하고 영수증과 환급 계좌를 제출합니다. 관리자가 청구 내역을 검토하고 정산 자료를 엑셀로 내려받아 시스템 밖에서 송금하도록 기획했습니다.
 
 </details>
 
@@ -249,14 +256,14 @@ uv run --locked pytest -q tests/features/message/application
 <details>
 <summary>차량 사진과 환급 계좌는 누가 볼 수 있나요?</summary>
 
-고객은 본인 자료, 기사는 담당 업무 자료, 정산 담당자는 환급 정보만 조회하도록 권한을 분리합니다.
+고객은 본인 예약의 확인 링크로 차량 사진과 촬영 시각을 확인하고, 환급 계좌는 관리자만 열람하도록 기획했습니다. 접근 권한과 보관·삭제 정책은 구현과 검증이 남아 있습니다.
 
 </details>
 
 <details>
 <summary>셔틀 1분 차이가 왜 중요한가요?</summary>
 
-셔틀 하차 후 도보로 고객을 만나는 시각이 기준이므로, 09:40 도착 가능 기사는 09:39 대면 예약을 맡을 수 없습니다.
+고객을 만날 수 있는 시각이 기준입니다. 예시에서 T1 인도는 09:00에 끝납니다. 여유 시간 10분을 두고 09:13 셔틀에 타면 17분 뒤인 09:30에 T2에서 내립니다. 고객까지 10분을 걸어야 하므로 **09:39 예약은 맡을 수 없고 09:40부터 가능합니다.**
 
 </details>
 
@@ -270,7 +277,7 @@ uv run --locked pytest -q tests/features/message/application
 <details>
 <summary>서버나 API 키 없이 테스트할 수 있나요?</summary>
 
-빠른 실행 명령은 가상 예약·로컬 규칙·테스트용 대체 모델만 사용하므로 외부 API나 AI 키가 필요 없습니다.
+저장소 복제와 의존성 설치에는 인터넷 연결이 필요할 수 있습니다. 설치 후 빠른 실행에 소개한 두 테스트는 별도 서버나 API 키 없이 실행할 수 있습니다. 일부 기사 시나리오에는 팀 공유 목데이터가 필요합니다. Agent 3에 외부 AI 모델을 연결할 때는 제공사에 따라 API 키가 필요합니다.
 
 </details>
 
@@ -283,19 +290,19 @@ uv run --locked pytest -q tests/features/message/application
 <table>
 <tbody>
 <tr>
-<td width="300" align="center"><a href="docs/references/architecture.md"><b>01 · 아키텍처 구조</b></a><br><sub>계층 분리와 의존성 방향</sub></td>
-<td width="300" align="center"><a href="backend/features/driver/agent_1/domain/headcount.py"><b>02 · 필요 인원 예측</b></a><br><sub>전날 인원 산출과 근무표 검산</sub></td>
-<td width="300" align="center"><a href="backend/features/driver/agent_2/application/select_service.py"><b>03 · 가능 기사 선별</b></a><br><sub>저장소 조회와 후보 필터링</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/docs/references/architecture.md"><b>01 · 아키텍처 구조</b></a><br><sub>계층 분리와 의존성 방향</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_1/domain/headcount.py"><b>02 · 필요 인원 예측</b></a><br><sub>전날 인원 산출과 근무표 검산</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_2/application/select_service.py"><b>03 · 가능 기사 선별</b></a><br><sub>저장소 조회와 후보 필터링</sub></td>
 </tr>
 <tr>
-<td width="300" align="center"><a href="backend/features/driver/agent_3/infrastructure/langgraph/graph.py"><b>04 · 배치 추천 그래프</b></a><br><sub>추천 생성과 AI 조정 흐름</sub></td>
-<td width="300" align="center"><a href="backend/features/driver/agent_3/domain/shuttle_timetable.py"><b>05 · 공항 셔틀 시간표</b></a><br><sub>터미널 방향별 출발 시각</sub></td>
-<td width="300" align="center"><a href="backend/tests/features/driver/agent_3/domain/test_chaining.py"><b>06 · 연속 배정 테스트</b></a><br><sub>이동·환승 1분 경계 사례</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_3/infrastructure/langgraph/graph.py"><b>04 · 배치 추천 그래프</b></a><br><sub>추천 생성과 AI 조정 흐름</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/driver/agent_3/domain/shuttle_timetable.py"><b>05 · 공항 셔틀 시간표</b></a><br><sub>터미널 방향별 출발 시각</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/tests/features/driver/agent_3/domain/test_chaining.py"><b>06 · 연속 배정 테스트</b></a><br><sub>이동·환승 1분 경계 사례</sub></td>
 </tr>
 <tr>
-<td width="300" align="center"><a href="backend/features/message/README.md"><b>07 · 안내문 모듈</b></a><br><sub>확정 문구·감사·재시도 규칙</sub></td>
-<td width="300" align="center"><a href="docs/references/github_commit_rules.md"><b>08 · 커밋 컨벤션</b></a><br><sub>브랜치와 커밋 작성 규칙</sub></td>
-<td width="300" align="center"><a href=".github/pull_request_template.md"><b>09 · PR 작성 양식</b></a><br><sub>리뷰 체크리스트와 영향 범위</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/backend/features/message/README.md"><b>07 · 안내문 모듈</b></a><br><sub>확정 문구·감사·재시도 규칙</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/docs/references/github_commit_rules.md"><b>08 · 커밋 컨벤션</b></a><br><sub>브랜치와 커밋 작성 규칙</sub></td>
+<td width="300" align="center"><a href="https://github.com/kimtaeyang88/PRS_project/blob/main/.github/pull_request_template.md"><b>09 · PR 작성 양식</b></a><br><sub>리뷰 체크리스트와 영향 범위</sub></td>
 </tr>
 </tbody>
 </table>
